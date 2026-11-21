@@ -1,0 +1,4736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2ff">
+<meta name="color-scheme" content="light">
+<title>모어은 · 크리에이터 툴박스</title>
+<meta name="description" content="사진·링크·PDF 손보는 7가지 도구 — 전부 내 기기 안에서만 처리되는 모어은 크리에이터 툴박스">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모어은 · 크리에이터 툴박스">
+<meta property="og:description" content="사진·링크·PDF 손보는 7가지 도구 — 전부 내 기기 안에서만 처리되는 모어은 크리에이터 툴박스">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛠️%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛠️%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --lav:#8b7bd8;
+    --lav-deep:#6a57bf;
+    --lav-soft:#efeaff;
+    --lav-line:#e4dcfb;
+    --pink:#f7a8c4;
+    --pink-soft:#ffeaf2;
+    --ink:#241f38;
+    --ink-sub:#7c7593;
+    --ink-faint:#a9a2bd;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 6px 16px rgba(112,92,196,.08), 0 1px 3px rgba(112,92,196,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 60% at 100% 0%, #ffe9f2 0%, rgba(255,233,242,0) 55%),
+      radial-gradient(110% 55% at 0% 0%, #eae3ff 0%, rgba(234,227,255,0) 60%),
+      linear-gradient(180deg,#fbf9ff 0%,#fdf7fb 100%);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    letter-spacing:-.01em;
+  }
+  .wrap{
+    --wp:16px;
+    max-width:480px;
+    margin:0 auto;
+    padding:calc(24px + env(safe-area-inset-top)) var(--wp) calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:2px 0 16px}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:15px;
+    background:linear-gradient(145deg,#b7a6f5,#f7a8c4);
+    box-shadow:0 6px 16px rgba(139,123,216,.30);
+    font-size:21px;line-height:1;margin-bottom:12px;
+  }
+  .eyebrow{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--lav)}
+  h1{margin:0;font-size:22.5px;font-weight:800;letter-spacing:-.035em}
+  .sub{margin:7px 0 12px;font-size:12.5px;color:var(--ink-sub);line-height:1.5}
+  .privacy{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:999px;
+    background:#fff;border:1px solid var(--lav-line);
+    font-size:11px;font-weight:800;color:var(--lav-deep);
+    box-shadow:0 4px 12px rgba(112,92,196,.08);
+  }
+
+  /* ---------- tool switcher ---------- */
+  .tabwrap{
+    position:sticky;top:0;z-index:30;
+    margin:0 calc(-1 * var(--wp));
+    padding:6px var(--wp) 8px;
+    background:linear-gradient(180deg,#fbf9ff 0%,rgba(251,249,255,.95) 65%,rgba(251,249,255,0) 100%);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .tabbar{
+    display:flex;gap:3px;
+    padding:3px;border-radius:999px;
+    background:rgba(240,236,255,.92);
+    border:1px solid rgba(139,123,216,.16);
+    box-shadow:0 4px 14px rgba(112,92,196,.10);
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+  }
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabwrap::before,.tabwrap::after{
+    content:"";position:absolute;pointer-events:none;z-index:2;
+    top:12px;bottom:14px;width:18px;
+  }
+  .tabwrap::before{left:0;background:linear-gradient(90deg,rgba(248,245,255,.96),rgba(248,245,255,0))}
+  .tabwrap::after{right:0;background:linear-gradient(270deg,rgba(248,245,255,.96),rgba(248,245,255,0))}
+  .tab{
+    display:flex;align-items:center;gap:4px;
+    flex:0 0 auto;min-height:36px;padding:0 11px;
+    border:0;border-radius:999px;background:transparent;
+    font-family:inherit;font-size:11.5px;font-weight:800;
+    letter-spacing:-.03em;color:#6c648a;white-space:nowrap;cursor:pointer;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease;
+  }
+  .tab:active{transform:scale(.96)}
+  .tab .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:15px;height:15px;border-radius:5px;flex:none;
+    background:rgba(139,123,216,.16);color:var(--lav-deep);
+    font-size:9.5px;font-weight:800;letter-spacing:0;
+  }
+  .tab[aria-pressed="true"]{
+    background:linear-gradient(135deg,#ffffff 0%,#fff5f9 100%);
+    color:var(--lav-deep);
+    box-shadow:0 2px 8px rgba(112,92,196,.20), inset 0 0 0 1px rgba(139,123,216,.20);
+  }
+  .tab[aria-pressed="true"] .num{background:linear-gradient(135deg,#b7a6f5,#f7a8c4);color:#fff}
+
+  /* ---------- cards ---------- */
+  section.tool{margin-top:14px}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(139,123,216,.10);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:15px 14px 16px;
+  }
+  .card + .card{margin-top:10px}
+  .tool-head{display:flex;align-items:flex-start;gap:11px}
+  .tico{
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:13px;flex:none;
+    background:linear-gradient(140deg,#f3efff,#ffeaf2);
+    font-size:19px;line-height:1;
+  }
+  .tname{margin:1px 0 3px;font-size:15px;font-weight:800;letter-spacing:-.03em}
+  .tdesc{margin:0;font-size:11.5px;color:var(--ink-sub);line-height:1.45}
+
+  .block{margin-top:14px}
+  .lbl{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-bottom:7px;font-size:11.5px;font-weight:800;color:var(--ink-sub);
+  }
+  .lbl .v{font-weight:700;color:var(--lav-deep);font-variant-numeric:tabular-nums}
+
+  /* drop zone */
+  .drop{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    margin-top:14px;padding:20px 14px;
+    border:1.5px dashed var(--lav-line);border-radius:14px;
+    background:#fbfaff;text-align:center;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .drop:active{background:#f6f2ff;border-color:#cbbdf4}
+  .drop .di{font-size:26px;line-height:1.2;margin-bottom:2px}
+  .drop strong{font-size:13px;font-weight:800;letter-spacing:-.02em}
+  .drop span{font-size:11px;color:var(--ink-faint)}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 16px;
+    border:0;border-radius:13px;
+    background:linear-gradient(135deg,#9a89e6,#f7a8c4);
+    color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 6px 16px rgba(139,123,216,.26);
+    cursor:pointer;transition:transform .12s ease,opacity .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:var(--lav-deep);border:1px solid var(--lav-line);box-shadow:none}
+  .btn.tiny{min-height:34px;padding:0 11px;border-radius:10px;font-size:12px}
+  .btn[disabled]{opacity:.45;box-shadow:none;cursor:default}
+  .btn.done,.mini.done{background:#eefaf1;color:#3f9563;border-color:#cdebd8}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row.btns{margin-top:12px}
+  .row.btns > .btn{flex:1 1 0}
+
+  /* segmented control */
+  .seg{
+    display:flex;gap:3px;padding:3px;border-radius:13px;
+    background:rgba(240,236,255,.9);border:1px solid rgba(139,123,216,.14);
+  }
+  .seg button{
+    flex:1 1 0;min-width:0;min-height:36px;padding:0 6px;
+    border:0;border-radius:10px;background:transparent;
+    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;
+    color:#6c648a;cursor:pointer;white-space:nowrap;
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .seg button[aria-pressed="true"]{
+    background:#fff;color:var(--lav-deep);
+    box-shadow:0 2px 7px rgba(112,92,196,.18);
+  }
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    min-height:34px;padding:0 12px;
+    border:1px solid var(--lav-line);border-radius:999px;
+    background:#fff;color:#6c648a;
+    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;
+    cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(135deg,#fff,#fff0f6);
+    border-color:#d9cdf8;color:var(--lav-deep);
+    box-shadow:0 2px 8px rgba(112,92,196,.14);
+  }
+  .chip[disabled]{opacity:.4}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;
+    background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:5px;border-radius:99px;
+    background:linear-gradient(90deg,#c9bdf3,#f7c6d9);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:22px;height:22px;margin-top:-8.5px;border-radius:50%;
+    background:#fff;border:2px solid var(--lav);
+    box-shadow:0 2px 6px rgba(112,92,196,.30);
+  }
+  input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:#d9cff8}
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:#fff;
+    border:2px solid var(--lav);box-shadow:0 2px 6px rgba(112,92,196,.30);
+  }
+
+  textarea,input[type=text],input[type=password],select{
+    width:100%;padding:11px 12px;
+    border:1px solid var(--lav-line);border-radius:12px;
+    background:#fbfaff;color:var(--ink);
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.02em;
+    line-height:1.5;
+  }
+  textarea{min-height:84px;resize:vertical}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8b7bd8 50%),linear-gradient(135deg,#8b7bd8 50%,transparent 50%);
+    background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  textarea:focus,input:focus,select:focus{outline:2px solid rgba(139,123,216,.35);outline-offset:1px}
+
+  .checkline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink-sub)}
+  .checkline input{width:18px;height:18px;accent-color:#8b7bd8}
+
+  /* canvas stage */
+  .stage{
+    display:flex;align-items:center;justify-content:center;
+    background:#f7f4ff;border:1px solid rgba(139,123,216,.10);
+    border-radius:14px;padding:8px;min-height:60px;
+  }
+  .stage canvas{
+    display:block;max-width:100%;max-height:56vh;
+    border-radius:9px;touch-action:none;
+    background:repeating-conic-gradient(#f1edff 0% 25%, #ffffff 0% 50%) 50%/16px 16px;
+  }
+
+  #t5Canvas{max-width:262px;max-height:262px}
+  .hint{margin:7px 0 0;font-size:11px;color:var(--ink-faint);line-height:1.55}
+  .hint b{color:var(--lav-deep)}
+
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:12px;border-top:1px dashed var(--lav-line)}
+  .kv span:first-child{color:var(--ink-sub);font-weight:700}
+  .kv span:last-child{font-weight:800;text-align:right;word-break:break-all}
+  .kvbox{margin-top:12px}
+
+  .out{
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    font-size:11.5px;line-height:1.55;letter-spacing:-.02em;
+    word-break:break-all;
+    background:#f7f4ff;color:#4b3d8f;
+    padding:10px;border-radius:11px;
+  }
+
+  /* url result cards */
+  .url-card{
+    border:1px solid rgba(139,123,216,.14);border-radius:14px;
+    background:#fff;box-shadow:var(--shadow);
+    padding:11px 12px;margin-top:10px;
+  }
+  .url-top{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .host{font-size:11.5px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .count{
+    margin-left:auto;flex:none;padding:3px 8px;border-radius:999px;
+    background:var(--lav-soft);color:var(--lav-deep);
+    font-size:10.5px;font-weight:800;
+  }
+  .count.zero{background:#eefaf1;color:#3f9563}
+  .url-acts{display:flex;gap:6px;margin-top:9px}
+
+  /* file rows */
+  .file-row{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 0;border-top:1px dashed var(--lav-line);
+  }
+  .file-row:first-child{border-top:0}
+  .thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#f1edff;flex:none;border:1px solid rgba(139,123,216,.10)}
+  .fbody{min-width:0;flex:1 1 auto}
+  .fname{font-size:12px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmeta{font-size:11px;color:var(--ink-faint);margin-top:2px;font-variant-numeric:tabular-nums}
+  .fmeta .saved{color:#3f9563;font-weight:800}
+  .fact{display:flex;gap:5px;flex:none}
+  .mini{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:34px;height:30px;padding:0 8px;
+    border-radius:9px;border:1px solid var(--lav-line);
+    background:#fbfaff;color:var(--lav-deep);
+    font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
+  }
+  .mini:active{transform:scale(.95)}
+  .mini.warn{color:#c2567a;border-color:#f6d3e0;background:#fff6fa}
+  .badge-mini{
+    display:inline-block;padding:2px 7px;border-radius:999px;
+    background:#eefaf1;color:#3f9563;font-size:10.5px;font-weight:800;
+  }
+  .badge-mini.warn{background:#fff4e5;color:#b5761f}
+  .badge-mini.lav{background:var(--lav-soft);color:var(--lav-deep)}
+
+  .note{
+    display:flex;gap:8px;padding:10px 12px;border-radius:12px;
+    background:var(--pink-soft);color:#a4506f;
+    font-size:11.5px;font-weight:600;line-height:1.55;
+  }
+  .note.blue{background:#eef4ff;color:#3f5fa8}
+  .note.lav{background:var(--lav-soft);color:#5a48a8}
+  .note + .note{margin-top:8px}
+
+  .empty{
+    text-align:center;color:var(--ink-faint);font-size:12px;
+    padding:20px 8px;line-height:1.6;
+  }
+  .empty .big{display:block;font-size:22px;margin-bottom:6px;opacity:.75}
+
+  .pull{margin-top:16px;font-size:11px;color:var(--ink-faint);text-align:center;line-height:1.6}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%,12px);opacity:0;
+    max-width:88vw;padding:10px 16px;border-radius:999px;
+    background:rgba(36,31,56,.94);color:#fff;
+    font-size:12.5px;font-weight:700;letter-spacing:-.02em;text-align:center;
+    box-shadow:0 8px 24px rgba(36,31,56,.28);
+    transition:opacity .22s ease,transform .22s ease;
+    pointer-events:none;z-index:99;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  footer{
+    margin-top:26px;text-align:center;
+    font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+  }
+  footer .l{color:#c4bcd8}
+
+  @media (max-width:359px){
+    .tab{padding:0 9px;font-size:11px}
+    .tname{font-size:14px}
+  }
+
+  /* 모어은 두 앱 사이 이동 버튼 */
+  .xnav{display:flex;justify-content:center;margin:0 0 14px}
+  .xnav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--lav-line);color:var(--lav-deep);font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:var(--shadow)}
+  .xnav a:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge" aria-hidden="true">🛠️</div>
+    <p class="eyebrow">MORE EUN · @more.eun</p>
+    <h1>모어은 · 크리에이터 툴박스</h1>
+    <p class="sub">사진·링크·PDF 손보는 7가지 도구<br>전부 내 폰 안에서만 처리돼요</p>
+    <div class="privacy">🔒 서버 업로드 없음 · 계약서·신분증도 안전</div>
+  </header>
+
+  <nav class="xnav" aria-label="다른 앱으로 이동">
+    <a href="./">🔖 모어은 책갈피로</a>
+  </nav>
+
+
+  <div class="tabwrap">
+    <div class="tabbar" id="tabbar" role="group" aria-label="도구 선택">
+      <button type="button" class="tab" data-tool="1" aria-pressed="true"><span class="num">1</span>EXIF</button>
+      <button type="button" class="tab" data-tool="2" aria-pressed="false"><span class="num">2</span>URL 정리</button>
+      <button type="button" class="tab" data-tool="3" aria-pressed="false"><span class="num">3</span>PDF</button>
+      <button type="button" class="tab" data-tool="4" aria-pressed="false"><span class="num">4</span>압축</button>
+      <button type="button" class="tab" data-tool="5" aria-pressed="false"><span class="num">5</span>QR</button>
+      <button type="button" class="tab" data-tool="6" aria-pressed="false"><span class="num">6</span>비율</button>
+      <button type="button" class="tab" data-tool="7" aria-pressed="false"><span class="num">7</span>워터마크</button>
+    </div>
+  </div>
+
+  <main>
+
+  <!-- ============ 1. EXIF·모자이크 ============ -->
+  <section class="tool" id="tool-1">
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">🫣</span>
+        <div>
+          <h2 class="tname">EXIF 지우기 + 모자이크</h2>
+          <p class="tdesc">얼굴·번호판·계좌번호를 가리고, 사진에 숨은 촬영 위치까지 지워요</p>
+        </div>
+      </div>
+
+      <label class="drop" id="t1Drop" for="t1File">
+        <span class="di" aria-hidden="true">📷</span>
+        <strong>사진 선택</strong>
+        <span>저장하면 위치·기기 정보가 사라져요</span>
+      </label>
+      <input type="file" id="t1File" accept="image/*" hidden>
+
+      <div id="t1Editor" hidden>
+        <div class="block">
+          <div class="seg" id="t1Mode">
+            <button type="button" data-mode="mosaic" aria-pressed="true">모자이크</button>
+            <button type="button" data-mode="blur" aria-pressed="false">블러</button>
+          </div>
+        </div>
+        <div class="block stage"><canvas id="t1Canvas"></canvas></div>
+        <p class="hint">가릴 부분을 손가락으로 문질러 칠하세요. 사진 밖으로 나가는 건 없어요.</p>
+        <div class="block">
+          <div class="lbl"><span>붓 크기</span><span class="v" id="t1SizeV">60px</span></div>
+          <input type="range" id="t1Size" min="12" max="200" step="2" value="60">
+        </div>
+        <div class="block">
+          <div class="lbl"><span>강도</span><span class="v" id="t1StrengthV">16</span></div>
+          <input type="range" id="t1Strength" min="4" max="40" step="1" value="16">
+        </div>
+        <div class="row btns">
+          <button class="btn ghost" id="t1Undo" type="button" disabled>↶ 실행취소</button>
+          <button class="btn ghost" id="t1Reset" type="button">처음부터</button>
+        </div>
+        <div class="row btns">
+          <button class="btn" id="t1Png" type="button">PNG 저장</button>
+          <button class="btn ghost" id="t1Jpg" type="button">JPG 저장</button>
+        </div>
+        <div class="kvbox" id="t1Info"></div>
+        <div class="row btns">
+          <button class="btn ghost tiny" id="t1Other" type="button">다른 사진 고르기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. URL 추적제거 ============ -->
+  <section class="tool" id="tool-2" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">🔗</span>
+        <div>
+          <h2 class="tname">URL 추적값 지우기</h2>
+          <p class="tdesc">인스타·스레드·유튜브·쿠팡 공유 링크의 꼬리표를 정리해요</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <textarea id="t2In" placeholder="링크를 붙여넣으세요&#10;여러 개도 한 번에 정리돼요" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+      <div class="row btns">
+        <button class="btn" id="t2Run" type="button">추적값 지우기</button>
+        <button class="btn ghost" id="t2Clear" type="button">입력 지우기</button>
+      </div>
+
+      <div id="t2Results"></div>
+
+      <p class="hint">지우는 값: <b>igsh · xmt · si · utm_* · fbclid · gclid · NaPm · n_* · lptag · subId</b> 등 공유·광고용 꼬리표. 글 번호·영상 ID처럼 링크에 꼭 필요한 값은 그대로 둬요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. PDF ↔ 이미지 ============ -->
+  <section class="tool" id="tool-3" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">📄</span>
+        <div>
+          <h2 class="tname">PDF ↔ 이미지</h2>
+          <p class="tdesc">PDF를 페이지별 사진으로, 사진 여러 장을 PDF 한 개로</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="seg" id="t3Mode">
+          <button type="button" data-m="pdf2img" aria-pressed="true">PDF → 이미지</button>
+          <button type="button" data-m="img2pdf" aria-pressed="false">이미지 → PDF</button>
+        </div>
+      </div>
+
+      <div id="t3Pdf2Img">
+        <label class="drop" for="t3PdfFile">
+          <span class="di" aria-hidden="true">📄</span>
+          <strong>PDF 선택</strong>
+          <span>페이지마다 PNG 사진으로 바꿔요</span>
+        </label>
+        <input type="file" id="t3PdfFile" accept="application/pdf,.pdf" hidden>
+
+        <div class="block">
+          <div class="lbl"><span>화질</span></div>
+          <select id="t3Quality">
+            <option value="1.5">가볍게 (1.5배)</option>
+            <option value="2.5" selected>보통 (2.5배)</option>
+            <option value="4">고화질 (4배)</option>
+          </select>
+        </div>
+        <p class="hint" id="t3Status"></p>
+        <div id="t3Pages"></div>
+        <div class="row btns" id="t3AllWrap" hidden>
+          <button class="btn" id="t3All" type="button">전체 PNG 저장</button>
+        </div>
+      </div>
+
+      <div id="t3Img2Pdf" hidden>
+        <label class="drop" for="t3ImgFile">
+          <span class="di" aria-hidden="true">🖼️</span>
+          <strong>사진 여러 장 선택</strong>
+          <span>순서대로 PDF 한 개로 묶어요</span>
+        </label>
+        <input type="file" id="t3ImgFile" accept="image/*" multiple hidden>
+
+        <div class="block">
+          <div class="lbl"><span>페이지에 담는 방식</span></div>
+          <select id="t3Fit">
+            <option value="fit" selected>이미지 비율 그대로 (여백 없음)</option>
+            <option value="a4">A4 한 장에 맞추기</option>
+          </select>
+        </div>
+        <div id="t3Imgs"></div>
+        <div class="row btns" id="t3MakeWrap" hidden>
+          <button class="btn" id="t3Make" type="button">PDF 만들기</button>
+        </div>
+      </div>
+
+      <p class="hint" id="t3LibNote">PDF 도구는 처음 한 번만 인터넷에서 부품을 받아와요. 사진·PDF 파일 자체는 어디로도 전송되지 않아요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. 이미지 압축 ============ -->
+  <section class="tool" id="tool-4" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">🗜️</span>
+        <div>
+          <h2 class="tname">이미지 압축·변환</h2>
+          <p class="tdesc">블로그·OGQ 1MB 제한 맞추기. 용량을 줄이고 형식도 바꿔요</p>
+        </div>
+      </div>
+
+      <label class="drop" for="t4File">
+        <span class="di" aria-hidden="true">🖼️</span>
+        <strong>사진 선택 (여러 장)</strong>
+        <span>JPG · PNG · WebP로 바꿔 저장</span>
+      </label>
+      <input type="file" id="t4File" accept="image/*" multiple hidden>
+
+      <div class="block">
+        <div class="lbl"><span>화질</span><span class="v" id="t4Qv">82%</span></div>
+        <input type="range" id="t4Q" min="50" max="95" step="1" value="82">
+      </div>
+      <div class="block">
+        <div class="lbl"><span>최대 가로 길이</span></div>
+        <div class="chips" id="t4W">
+          <button type="button" class="chip" data-w="0" aria-pressed="true">원본</button>
+          <button type="button" class="chip" data-w="1600" aria-pressed="false">1600px</button>
+          <button type="button" class="chip" data-w="1080" aria-pressed="false">1080px</button>
+          <button type="button" class="chip" data-w="800" aria-pressed="false">800px</button>
+        </div>
+      </div>
+      <div class="block">
+        <div class="lbl"><span>저장 형식</span></div>
+        <div class="chips" id="t4F">
+          <button type="button" class="chip" data-f="image/jpeg" aria-pressed="true">JPG</button>
+          <button type="button" class="chip" data-f="image/png" aria-pressed="false">PNG</button>
+          <button type="button" class="chip" data-f="image/webp" aria-pressed="false">WebP</button>
+        </div>
+      </div>
+
+      <div class="row btns">
+        <button class="btn" id="t4Run" type="button" disabled>압축하기</button>
+      </div>
+      <div id="t4List"></div>
+      <p class="hint">JPG는 화질 숫자가 낮을수록 가벼워져요. PNG는 화질 설정이 없어서 사진엔 JPG·WebP가 유리해요. 저장하면 EXIF(촬영 위치)도 함께 지워져요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. QR ============ -->
+  <section class="tool" id="tool-5" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">🔳</span>
+        <div>
+          <h2 class="tname">QR 만들기</h2>
+          <p class="tdesc">링크·글자·와이파이까지, 광고 없는 QR을 바로 저장</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="seg" id="t5Mode">
+          <button type="button" data-m="text" aria-pressed="true">링크·글자</button>
+          <button type="button" data-m="wifi" aria-pressed="false">와이파이</button>
+        </div>
+      </div>
+
+      <div id="t5Text" class="block">
+        <textarea id="t5Input" placeholder="https://blog.naver.com/more_eun" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+
+      <div id="t5Wifi" class="block" hidden>
+        <div class="block" style="margin-top:0">
+          <div class="lbl"><span>와이파이 이름 (SSID)</span></div>
+          <input type="text" id="t5Ssid" placeholder="예: home_wifi" autocomplete="off" autocapitalize="off">
+        </div>
+        <div class="block">
+          <div class="lbl"><span>비밀번호</span></div>
+          <input type="text" id="t5Pw" placeholder="예: 12345678" autocomplete="off" autocapitalize="off">
+        </div>
+        <div class="block">
+          <div class="lbl"><span>보안 방식</span></div>
+          <div class="chips" id="t5Sec">
+            <button type="button" class="chip" data-s="WPA" aria-pressed="true">WPA/WPA2</button>
+            <button type="button" class="chip" data-s="WEP" aria-pressed="false">WEP</button>
+            <button type="button" class="chip" data-s="nopass" aria-pressed="false">없음</button>
+          </div>
+        </div>
+        <label class="checkline"><input type="checkbox" id="t5Hidden"> 숨겨진 네트워크</label>
+      </div>
+
+      <div class="block stage"><canvas id="t5Canvas" width="240" height="240"></canvas></div>
+      <p class="hint" id="t5Status">내용을 입력하면 QR이 바로 만들어져요.</p>
+
+      <div class="block">
+        <div class="lbl"><span>저장 크기</span></div>
+        <div class="chips" id="t5Size">
+          <button type="button" class="chip" data-sz="512" aria-pressed="true">512px급</button>
+          <button type="button" class="chip" data-sz="1024" aria-pressed="false">1024px급</button>
+        </div>
+      </div>
+
+      <div class="row btns">
+        <button class="btn" id="t5Save" type="button">QR PNG 저장</button>
+      </div>
+      <p class="hint">광고·워터마크 없이 이 기기에서 직접 그려요. 인터넷이 없어도 만들어져요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. 비율 리사이즈 ============ -->
+  <section class="tool" id="tool-6" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">🖼️</span>
+        <div>
+          <h2 class="tname">비율 맞춰 담기</h2>
+          <p class="tdesc">사진을 잘라내지 않고 정방형·피드·릴스 크기로 담아요</p>
+        </div>
+      </div>
+
+      <label class="drop" id="t6Drop" for="t6File">
+        <span class="di" aria-hidden="true">🖼️</span>
+        <strong>사진 선택</strong>
+        <span>여백은 흰색·핑크·블러 중에 골라요</span>
+      </label>
+      <input type="file" id="t6File" accept="image/*" hidden>
+
+      <div id="t6Editor" hidden>
+        <div class="block">
+          <div class="lbl"><span>비율</span></div>
+          <div class="chips" id="t6Ratio">
+            <button type="button" class="chip" data-r="1:1" aria-pressed="true">1:1 정방형</button>
+            <button type="button" class="chip" data-r="4:5" aria-pressed="false">4:5 피드</button>
+            <button type="button" class="chip" data-r="16:9" aria-pressed="false">16:9 유튜브</button>
+            <button type="button" class="chip" data-r="9:16" aria-pressed="false">9:16 릴스</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="lbl"><span>여백 채우기</span></div>
+          <div class="chips" id="t6Bg">
+            <button type="button" class="chip" data-bg="white" aria-pressed="true">흰 여백</button>
+            <button type="button" class="chip" data-bg="pink" aria-pressed="false">파스텔 핑크</button>
+            <button type="button" class="chip" data-bg="blur" aria-pressed="false">블러 배경</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="lbl"><span>출력 크기</span></div>
+          <div class="chips" id="t6Size">
+            <button type="button" class="chip" data-sz="1" aria-pressed="true">기본</button>
+            <button type="button" class="chip" data-sz="1.5" aria-pressed="false">1.5배</button>
+          </div>
+        </div>
+        <div class="block stage"><canvas id="t6Canvas"></canvas></div>
+        <div class="row btns">
+          <button class="btn" id="t6Png" type="button">PNG 저장</button>
+          <button class="btn ghost" id="t6Jpg" type="button">JPG 저장</button>
+        </div>
+        <p class="hint" id="t6Dim"></p>
+        <div class="row btns">
+          <button class="btn ghost tiny" id="t6Other" type="button">다른 사진 고르기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. 워터마크 ============ -->
+  <section class="tool" id="tool-7" hidden>
+    <div class="card">
+      <div class="tool-head">
+        <span class="tico" aria-hidden="true">💧</span>
+        <div>
+          <h2 class="tname">일괄 워터마크</h2>
+          <p class="tdesc">사진 여러 장에 내 계정 이름을 한 번에 새겨요</p>
+        </div>
+      </div>
+
+      <label class="drop" id="t7Drop" for="t7File">
+        <span class="di" aria-hidden="true">📸</span>
+        <strong>사진 선택 (여러 장)</strong>
+        <span>첫 장으로 미리 확인하고 한 번에 저장</span>
+      </label>
+      <input type="file" id="t7File" accept="image/*" multiple hidden>
+
+      <div id="t7Editor" hidden>
+        <div class="block">
+          <div class="lbl"><span>문구</span></div>
+          <div class="chips" id="t7Preset">
+            <button type="button" class="chip" data-p="@more.eun" aria-pressed="true">@more.eun</button>
+            <button type="button" class="chip" data-p="@howhani" aria-pressed="false">@howhani</button>
+            <button type="button" class="chip" data-p="@howhani.pick" aria-pressed="false">@howhani.pick</button>
+            <button type="button" class="chip" data-p="custom" aria-pressed="false">직접 입력</button>
+          </div>
+          <input type="text" id="t7Text" placeholder="@more.eun" style="margin-top:8px" autocomplete="off">
+        </div>
+        <div class="block">
+          <div class="lbl"><span>로고 이미지 (선택)</span></div>
+          <div class="row">
+            <button class="btn ghost tiny" id="t7LogoPick" type="button">로고 넣기</button>
+            <button class="btn ghost tiny" id="t7LogoClear" type="button" hidden>로고 빼기</button>
+          </div>
+          <input type="file" id="t7Logo" accept="image/*" hidden>
+          <p class="hint" id="t7LogoNote" hidden></p>
+        </div>
+        <div class="block">
+          <div class="lbl"><span>위치</span></div>
+          <div class="chips" id="t7Pos">
+            <button type="button" class="chip" data-pos="br" aria-pressed="true">우하단</button>
+            <button type="button" class="chip" data-pos="bl" aria-pressed="false">좌하단</button>
+            <button type="button" class="chip" data-pos="center" aria-pressed="false">중앙</button>
+            <button type="button" class="chip" data-pos="tile" aria-pressed="false">바둑판</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="lbl"><span>진하기</span><span class="v" id="t7OpV">70%</span></div>
+          <input type="range" id="t7Op" min="10" max="100" step="5" value="70">
+        </div>
+        <div class="block">
+          <div class="lbl"><span>크기</span><span class="v" id="t7SizeV">5%</span></div>
+          <input type="range" id="t7Size" min="2" max="12" step="0.5" value="5">
+        </div>
+        <div class="block stage"><canvas id="t7Canvas"></canvas></div>
+        <div class="row btns">
+          <button class="btn" id="t7Save" type="button">전체 저장</button>
+          <button class="btn ghost" id="t7First" type="button">첫 장만 저장</button>
+        </div>
+        <p class="hint" id="t7Info"></p>
+        <div class="row btns">
+          <button class="btn ghost tiny" id="t7Other" type="button">다른 사진 고르기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    모어은 툴박스 · 사진도 PDF도 서버로 가지 않아요<br>
+    <span class="l">PDF·이미지→PDF만 처음 한 번 인터넷에서 부품을 받아옵니다</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   helpers
+   ===================================================================== */
+var $ = function(sel, root){ return (root || document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+
+var toastEl = $('#toast');
+var toastTimer = null;
+function toast(msg){
+  if(!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2100);
+}
+
+function fmtBytes(b){
+  if(typeof b !== 'number' || !isFinite(b)) return '-';
+  if(b < 1024) return b + 'B';
+  if(b < 1024 * 1024) return (b / 1024).toFixed(0) + 'KB';
+  return (b / 1024 / 1024).toFixed(2) + 'MB';
+}
+
+function safeName(name){
+  var s = String(name || 'image').replace(/\.[^.]+$/, '');
+  s = s.replace(/[\\/:*?"<>|\n\r\t]/g, '').trim().slice(0, 40);
+  return s || 'image';
+}
+
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 8000);
+}
+
+function canvasToBlob(canvas, type, quality){
+  return new Promise(function(resolve, reject){
+    canvas.toBlob(function(b){
+      if(b) resolve(b);
+      else reject(new Error('이미지를 저장할 수 없어요'));
+    }, type, quality);
+  });
+}
+
+function loadImageFile(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){ resolve({ img: img, url: url }); };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      reject(new Error('"' + (file.name || '사진') + '"을(를) 열 수 없어요'));
+    };
+    img.src = url;
+  });
+}
+
+function loadImageSrc(src){
+  return new Promise(function(resolve, reject){
+    var img = new Image();
+    img.onload = function(){ resolve(img); };
+    img.onerror = function(){ reject(new Error('이미지를 읽을 수 없어요')); };
+    img.src = src;
+  });
+}
+
+function copyText(text){
+  return new Promise(function(resolve){
+    function legacy(){
+      var ok = false;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      resolve(ok);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, legacy);
+    } else {
+      legacy();
+    }
+  });
+}
+
+function flashCopy(btn, text, okMsg){
+  copyText(text).then(function(ok){
+    if(!ok){ toast('복사가 막혔어요. 길게 눌러 복사해 주세요'); return; }
+    var label = btn.textContent;
+    btn.textContent = '복사됨 ✓';
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 1400);
+    toast(okMsg || '복사했어요 ✓');
+  });
+}
+
+var WEBP_OK = (function(){
+  try{
+    var c = document.createElement('canvas');
+    c.width = c.height = 1;
+    return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+  }catch(e){ return false; }
+})();
+
+/* =====================================================================
+   tool switcher
+   ===================================================================== */
+var tabs = $$('.tab[data-tool]');
+var tools = $$('section.tool');
+
+function setTool(n){
+  n = String(n);
+  tabs.forEach(function(t){
+    var on = t.getAttribute('data-tool') === n;
+    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on && t.scrollIntoView){
+      try{ t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }catch(e){}
+    }
+  });
+  tools.forEach(function(sec){ sec.hidden = sec.id !== 'tool-' + n; });
+  try{ if(history.replaceState) history.replaceState(null, '', '#tool-' + n); }catch(e){}
+  var y = $('.tabwrap').offsetTop;
+  if(window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ setTool(t.getAttribute('data-tool')); });
+});
+var hash = (location.hash || '').replace('#tool-', '');
+if(hash && /^[1-7]$/.test(hash)) setTool(hash);
+
+/* =====================================================================
+   1) EXIF · 모자이크
+   ===================================================================== */
+var t1 = { base: null, file: null, mode: 'mosaic', undo: [], dragging: false, last: null, pointerId: null };
+
+function t1Reset(){
+  var cv = $('#t1Canvas');
+  if(!t1.base) return;
+  cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+  cv.getContext('2d').drawImage(t1.base, 0, 0);
+  t1.undo = [];
+  t1SyncUndo();
+}
+
+function t1SyncUndo(){
+  var b = $('#t1Undo');
+  if(b) b.disabled = t1.undo.length === 0;
+}
+
+function t1PushUndo(){
+  var cv = $('#t1Canvas');
+  if(!cv.width) return;
+  if(t1.undo.length >= 6) t1.undo.shift();
+  try{ t1.undo.push(cv.toDataURL('image/jpeg', 0.92)); }catch(e){}
+  t1SyncUndo();
+}
+
+function t1Dab(x, y){
+  var cv = $('#t1Canvas');
+  var ctx = cv.getContext('2d');
+  var r = Math.max(6, +$('#t1Size').value);
+  var strength = +$('#t1Strength').value;
+  var x0, y0, x1, y1, sw, sh;
+
+  if(t1.mode === 'mosaic'){
+    /* 블록 격자를 캔버스 기준으로 고정 → 문지른 자리가 뭉개지지 않고 모자이크로 남는다 */
+    var cell = Math.max(4, strength);
+    x0 = Math.max(0, Math.floor((x - r) / cell) * cell);
+    y0 = Math.max(0, Math.floor((y - r) / cell) * cell);
+    x1 = Math.min(cv.width, Math.ceil((x + r) / cell) * cell);
+    y1 = Math.min(cv.height, Math.ceil((y + r) / cell) * cell);
+    sw = x1 - x0; sh = y1 - y0;
+    if(sw <= 1 || sh <= 1) return;
+    var tw = Math.max(1, Math.floor(sw / cell));
+    var th = Math.max(1, Math.floor(sh / cell));
+    sw = tw * cell; sh = th * cell;
+    var tmp = document.createElement('canvas');
+    tmp.width = tw; tmp.height = th;
+    var tc = tmp.getContext('2d');
+    tc.imageSmoothingEnabled = true;
+    tc.drawImage(cv, x0, y0, sw, sh, 0, 0, tw, th);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tmp, 0, 0, tw, th, x0, y0, sw, sh);
+    ctx.restore();
+    return;
+  }
+
+  x0 = Math.max(0, Math.round(x - r));
+  y0 = Math.max(0, Math.round(y - r));
+  x1 = Math.min(cv.width, Math.round(x + r));
+  y1 = Math.min(cv.height, Math.round(y + r));
+  sw = x1 - x0; sh = y1 - y0;
+  if(sw <= 1 || sh <= 1) return;
+  {
+    var blur = Math.max(2, strength);
+    var pad = Math.ceil(blur * 3);
+    var ex0 = Math.max(0, x0 - pad), ey0 = Math.max(0, y0 - pad);
+    var ex1 = Math.min(cv.width, x1 + pad), ey1 = Math.min(cv.height, y1 + pad);
+    var ew = ex1 - ex0, eh = ey1 - ey0;
+    if(ew <= 1 || eh <= 1) return;
+    var t2 = document.createElement('canvas');
+    t2.width = ew; t2.height = eh;
+    t2.getContext('2d').drawImage(cv, ex0, ey0, ew, eh, 0, 0, ew, eh);
+    var t3 = document.createElement('canvas');
+    t3.width = ew; t3.height = eh;
+    var t3c = t3.getContext('2d');
+    t3c.filter = 'blur(' + blur + 'px)';
+    t3c.drawImage(t2, 0, 0);
+    /* 붓 영역(가운데)만 덮어써서 가장자리가 흐려지며 원본이 비치는 일을 막는다 */
+    var ix = x0 - ex0, iy = y0 - ey0, iw = x1 - x0, ih = y1 - y0;
+    ctx.drawImage(t3, ix, iy, iw, ih, x0, y0, iw, ih);
+  }
+}
+
+function t1Pos(e){
+  var cv = $('#t1Canvas');
+  var rect = cv.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (cv.width / Math.max(1, rect.width)),
+    y: (e.clientY - rect.top) * (cv.height / Math.max(1, rect.height))
+  };
+}
+
+(function bindT1Canvas(){
+  var cv = $('#t1Canvas');
+  cv.addEventListener('pointerdown', function(e){
+    if(!t1.base) return;
+    e.preventDefault();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    t1.dragging = true;
+    t1.pointerId = e.pointerId;
+    t1PushUndo();
+    var p = t1Pos(e);
+    t1.last = p;
+    t1Dab(p.x, p.y);
+  });
+  cv.addEventListener('pointermove', function(e){
+    if(!t1.dragging || e.pointerId !== t1.pointerId) return;
+    e.preventDefault();
+    var p = t1Pos(e);
+    var r = Math.max(6, +$('#t1Size').value);
+    var dx = p.x - t1.last.x, dy = p.y - t1.last.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var steps = Math.max(1, Math.ceil(dist / Math.max(2, r * 0.35)));
+    for(var i = 1; i <= steps; i++){
+      t1Dab(t1.last.x + dx * i / steps, t1.last.y + dy * i / steps);
+    }
+    t1.last = p;
+  });
+  function end(e){
+    if(e.pointerId === t1.pointerId){ t1.dragging = false; t1.pointerId = null; t1.last = null; }
+  }
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+})();
+
+function t1InfoHtml(extraSize){
+  var cv = $('#t1Canvas');
+  var rows = '';
+  if(t1.file){
+    rows += '<div class="kv"><span>원본</span><span>' + t1.file.name.replace(/</g, '&lt;') + ' · ' + fmtBytes(t1.file.size) + '</span></div>';
+  }
+  rows += '<div class="kv"><span>결과 크기</span><span>' + cv.width + ' × ' + cv.height + '</span></div>';
+  if(typeof extraSize === 'number'){
+    rows += '<div class="kv"><span>저장한 파일</span><span>' + fmtBytes(extraSize) + '</span></div>';
+  }
+  rows += '<div class="kv"><span>EXIF</span><span>위치·기기 정보 없음 <span class="badge-mini">정리됨</span></span></div>';
+  return rows;
+}
+
+function t1Load(file){
+  if(!file) return;
+  loadImageFile(file).then(function(res){
+    var img = res.img;
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    var MAX = 2800;
+    var k = Math.min(1, MAX / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * k));
+    var ch = Math.max(1, Math.round(h * k));
+
+    var base = document.createElement('canvas');
+    base.width = cw; base.height = ch;
+    base.getContext('2d').drawImage(img, 0, 0, cw, ch);
+    URL.revokeObjectURL(res.url);
+
+    var cv = $('#t1Canvas');
+    cv.width = cw; cv.height = ch;
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(base, 0, 0);
+
+    t1.base = base;
+    t1.file = file;
+    t1.undo = [];
+    t1SyncUndo();
+
+    $('#t1Drop').hidden = true;
+    $('#t1Editor').hidden = false;
+    $('#t1Info').innerHTML = t1InfoHtml();
+    if(k < 1) toast('큰 사진이라 ' + cw + '×' + ch + '로 줄여서 열었어요');
+  }).catch(function(e){
+    toast(e.message || '사진을 열 수 없어요');
+  });
+}
+
+$('#t1File').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  t1Load(f);
+  e.target.value = '';
+});
+$('#t1Other').addEventListener('click', function(){ $('#t1File').click(); });
+
+$('#t1Mode').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-mode]');
+  if(!b) return;
+  t1.mode = b.getAttribute('data-mode');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+});
+
+$('#t1Size').addEventListener('input', function(){ $('#t1SizeV').textContent = this.value + 'px'; });
+$('#t1Strength').addEventListener('input', function(){ $('#t1StrengthV').textContent = this.value; });
+
+$('#t1Undo').addEventListener('click', function(){
+  if(!t1.undo.length) return;
+  var data = t1.undo.pop();
+  loadImageSrc(data).then(function(img){
+    var cv = $('#t1Canvas');
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    t1SyncUndo();
+  }).catch(function(){ toast('되돌리지 못했어요'); });
+});
+
+$('#t1Reset').addEventListener('click', function(){
+  t1Reset();
+  toast('처음 상태로 돌렸어요');
+});
+
+function t1Save(type){
+  if(!t1.base){ return; }
+  var cv = $('#t1Canvas');
+  var q = type === 'image/jpeg' ? 0.92 : undefined;
+  canvasToBlob(cv, type, q).then(function(blob){
+    var ext = type === 'image/jpeg' ? 'jpg' : 'png';
+    var name = safeName(t1.file && t1.file.name) + '_가림.' + ext;
+    downloadBlob(blob, name);
+    $('#t1Info').innerHTML = t1InfoHtml(blob.size);
+    toast(fmtBytes(blob.size) + ' 저장 · 위치정보 없음');
+  }).catch(function(e){ toast(e.message); });
+}
+$('#t1Png').addEventListener('click', function(){ t1Save('image/png'); });
+$('#t1Jpg').addEventListener('click', function(){ t1Save('image/jpeg'); });
+
+/* =====================================================================
+   2) URL 추적값 지우기
+   ===================================================================== */
+var STRIP_NAMES = [
+  'fbclid','gclid','gclsrc','dclid','wbraid','gbraid','msclkid','twclid','ttclid','yclid',
+  'igsh','igshid','xmt','slof','si','mibextid','s_kwcid','epik','ef_id','dm_i','_ga','_gl','_gac',
+  'mc_cid','mc_eid','mkt_tok','_hsenc','_hsmi','hsCtaTracking','vero_id','vero_conv',
+  'wickedid','oly_anon_id','oly_enc_id','rb_clickid','irclickid','s_cid','icid','cmpid',
+  'trk','trkCampaign','lptag','subId','subid','NaPm','nk','scm','spm','spmid','spm_id_from',
+  'algo_pvid','algo_expid','gatewayAdapt','aff_platform','aff_trace_key','aff_short_key',
+  'terminal_id','btsid','ws_ab_test','prod_id','ship_country','is_from_login','smid','elid',
+  'share','share_id','share_source','shareId','fb_action_ids','fb_action_types','fb_source',
+  'ref','ref_src','ref_url','referrer','referer','from','from_view','navType','proxyReferer',
+  'trackingCode','isHttps','vd_source','unique_k','cid','sourceType','searchId','clickEventId',
+  'clickEventName','itemSource','isAddedCart','source','src','campaign','campaign_id',
+  'adgroup','adgroupid','ad_id','click_id','clickid','srsltid','gad_source','s_kwcid',
+  'iga','igshid2','utm','pp','featured','_branch_match_id','_branch_referrer'
+];
+var STRIP_PREFIXES = [
+  'utm_','fb_','n_','sc_','aff_','algo_','gclid','dclid','msclkid','_hs','mtm_','pk_',
+  'spm_','trk_','sub_','yclid','snr_','ir_','mc_','vero_','oly_','srsltid','gad_','hsa_',
+  'itm_','ns_','ga_','wa_','li_','tt_','tw_'
+];
+var STRIP_HOST_ONLY = [
+  { re: /(^|\.)(x\.com|twitter\.com)$/i, names: ['s','t','cn','refsrc','ref_url'] }
+];
+var SHORT_HOSTS = /(^|\.)(bit\.ly|t\.co|dlvr\.it|buly\.kr|url\.kr|me2\.do|han\.gl|vo\.la|kko\.to|is\.gd|buff\.ly|ow\.ly)$/i;
+
+function shouldStrip(name, host){
+  var lower = name.toLowerCase();
+  for(var i = 0; i < STRIP_HOST_ONLY.length; i++){
+    var r = STRIP_HOST_ONLY[i];
+    if(r.re.test(host) && r.names.indexOf(lower) >= 0) return true;
+  }
+  if(STRIP_NAMES.indexOf(name) >= 0 || STRIP_NAMES.indexOf(lower) >= 0) return true;
+  for(var j = 0; j < STRIP_PREFIXES.length; j++){
+    if(lower.indexOf(STRIP_PREFIXES[j]) === 0) return true;
+  }
+  return false;
+}
+
+function cleanUrl(raw){
+  var input = String(raw || '').trim();
+  if(!input) return null;
+
+  var m = input.match(/https?:\/\/[^\s<>"']+/i);
+  var urlStr = m ? m[0] : input;
+  if(!m && /^[\w.-]+\.[A-Za-z]{2,}(\/|$|\?)/.test(input)) urlStr = 'https://' + input;
+
+  var u;
+  try{ u = new URL(urlStr); }
+  catch(err){ return { error: 'URL 형식이 아니에요' }; }
+  if(!/^https?:$/.test(u.protocol)) return { error: 'http·https 주소만 정리할 수 있어요' };
+
+  var host = u.hostname.toLowerCase();
+  var removed = [];
+  var names = [];
+  u.searchParams.forEach(function(v, k){ names.push(k); });
+  names.forEach(function(k){
+    if(shouldStrip(k, host)){
+      removed.push(k);
+      u.searchParams.delete(k);
+    }
+  });
+
+  var q = u.searchParams.toString();
+  var out = u.protocol + '//' + u.host + u.pathname + (q ? '?' + q : '') + (u.hash || '');
+  return {
+    url: out,
+    removed: removed,
+    host: host,
+    short: SHORT_HOSTS.test(host)
+  };
+}
+
+function t2Render(){
+  var raw = $('#t2In').value;
+  var box = $('#t2Results');
+  box.innerHTML = '';
+  var lines = raw.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(!lines.length){
+    box.innerHTML = '<div class="empty"><span class="big">🔗</span>정리할 링크를 붙여넣으면<br>아래에 깔끔한 주소가 나와요</div>';
+    return;
+  }
+  var results = [];
+  lines.slice(0, 20).forEach(function(line){
+    var r = cleanUrl(line);
+    if(!r) return;
+    results.push(r);
+    var card = document.createElement('div');
+    card.className = 'url-card';
+
+    if(r.error){
+      card.innerHTML = '<div class="url-top"><span class="host">정리 못 함</span></div>';
+      var err = document.createElement('div');
+      err.className = 'out';
+      err.textContent = line.slice(0, 200);
+      card.appendChild(err);
+      var h = document.createElement('p');
+      h.className = 'hint';
+      h.textContent = r.error;
+      card.appendChild(h);
+      box.appendChild(card);
+      return;
+    }
+
+    var top = document.createElement('div');
+    top.className = 'url-top';
+    var hostEl = document.createElement('span');
+    hostEl.className = 'host';
+    hostEl.textContent = r.host;
+    var cnt = document.createElement('span');
+    cnt.className = 'count' + (r.removed.length ? '' : ' zero');
+    cnt.textContent = r.removed.length ? r.removed.length + '개 제거' : '깨끗함 ✓';
+    top.appendChild(hostEl);
+    top.appendChild(cnt);
+    card.appendChild(top);
+
+    var outEl = document.createElement('div');
+    outEl.className = 'out';
+    outEl.textContent = r.url;
+    card.appendChild(outEl);
+
+    if(r.removed.length){
+      var rm = document.createElement('p');
+      rm.className = 'hint';
+      rm.textContent = '지운 값: ' + r.removed.join(', ');
+      card.appendChild(rm);
+    }
+    if(r.short){
+      var sh = document.createElement('p');
+      sh.className = 'hint';
+      sh.textContent = '단축 링크라 원래 주소는 여기서 알 수 없어요. 필요한 값은 그대로 뒀어요.';
+      card.appendChild(sh);
+    }
+
+    var acts = document.createElement('div');
+    acts.className = 'url-acts';
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn ghost tiny';
+    copyBtn.textContent = '복사';
+    copyBtn.addEventListener('click', function(){ flashCopy(copyBtn, r.url, '정리된 주소 복사 ✓'); });
+    acts.appendChild(copyBtn);
+    card.appendChild(acts);
+
+    box.appendChild(card);
+  });
+
+  if(results.length){
+    var all = results.filter(function(r){ return !r.error; });
+    if(all.length > 1){
+      var wrap = document.createElement('div');
+      wrap.className = 'row btns';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn ghost tiny';
+      b.textContent = '정리된 주소 ' + all.length + '개 전체 복사';
+      b.addEventListener('click', function(){
+        flashCopy(b, all.map(function(r){ return r.url; }).join('\n'), all.length + '개 복사 ✓');
+      });
+      wrap.appendChild(b);
+      box.appendChild(wrap);
+    }
+  }
+  if(lines.length > 20){
+    var lim = document.createElement('p');
+    lim.className = 'hint';
+    lim.textContent = '한 번에 20개까지 보여줘요. 나머지는 지우고 다시 붙여넣어 주세요.';
+    box.appendChild(lim);
+  }
+}
+
+var t2Timer = null;
+$('#t2In').addEventListener('input', function(){
+  clearTimeout(t2Timer);
+  t2Timer = setTimeout(t2Render, 350);
+});
+$('#t2Run').addEventListener('click', function(){
+  t2Render();
+  if($('#t2Results').children.length) toast('추적값을 정리했어요');
+});
+$('#t2Clear').addEventListener('click', function(){
+  $('#t2In').value = '';
+  t2Render();
+  $('#t2In').focus();
+});
+t2Render();
+
+/* =====================================================================
+   shared: CDN library loader (PDF only)
+   ===================================================================== */
+var LIB = {
+  pdfjs: {
+    urls: [
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
+    ],
+    check: function(){ return !!window.pdfjsLib; }
+  },
+  jspdf: {
+    urls: [
+      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+      'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+    ],
+    check: function(){ return !!(window.jspdf && window.jspdf.jsPDF); }
+  }
+};
+var PDFJS_WORKERS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+];
+
+function loadLib(name){
+  var def = LIB[name];
+  return new Promise(function(resolve, reject){
+    if(def.check()){ resolve(); return; }
+    var i = 0;
+    function next(){
+      if(def.check()){ resolve(); return; }
+      if(i >= def.urls.length){ reject(new Error('load-failed')); return; }
+      var s = document.createElement('script');
+      s.src = def.urls[i++];
+      s.async = true;
+      s.onload = function(){ setTimeout(function(){ def.check() ? resolve() : next(); }, 30); };
+      s.onerror = function(){
+        if(s.parentNode) s.parentNode.removeChild(s);
+        next();
+      };
+      document.head.appendChild(s);
+    }
+    next();
+  });
+}
+
+function libNote(msg, retry){
+  var note = $('#t3LibNote');
+  note.className = 'note';
+  note.innerHTML = '';
+  var span = document.createElement('span');
+  span.textContent = msg;
+  note.appendChild(span);
+  if(retry){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ghost tiny';
+    b.textContent = '다시 시도';
+    b.style.marginLeft = 'auto';
+    b.addEventListener('click', retry);
+    note.appendChild(b);
+  }
+}
+function libNoteOk(){
+  var note = $('#t3LibNote');
+  note.className = 'hint';
+  note.textContent = 'PDF 부품을 준비했어요. 파일은 여전히 이 기기 밖으로 나가지 않아요.';
+}
+
+/* =====================================================================
+   3) PDF ↔ 이미지
+   ===================================================================== */
+var t3 = { mode: 'pdf2img', pdfDoc: null, pages: [], images: [], busy: false, name: '' };
+
+(function(){
+  var webp = $('#t4F') && $('[data-f="image/webp"]');
+  if(!WEBP_OK && webp){
+    webp.disabled = true;
+    webp.setAttribute('title', '이 브라우저는 WebP 저장을 지원하지 않아요');
+  }
+})();
+
+$('#t3Mode').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-m]');
+  if(!b) return;
+  t3.mode = b.getAttribute('data-m');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  $('#t3Pdf2Img').hidden = t3.mode !== 'pdf2img';
+  $('#t3Img2Pdf').hidden = t3.mode !== 'img2pdf';
+});
+
+function t3Status(msg){ $('#t3Status').textContent = msg || ''; }
+
+function t3Fail(){
+  t3Status('');
+  libNote('PDF 부품을 받아오지 못했어요. 인터넷이 끊겼거나 잠깐 막힌 것 같아요. 연결을 확인하고 다시 시도해 주세요. (사진·PDF는 어디에도 전송되지 않았어요)', function(){
+    $('#t3PdfFile').click();
+  });
+}
+
+function t3RenderPages(){
+  var box = $('#t3Pages');
+  box.innerHTML = '';
+  if(!t3.pages.length) return;
+
+  t3.pages.forEach(function(p){
+    var row = document.createElement('div');
+    row.className = 'file-row';
+
+    var img = document.createElement('img');
+    img.className = 'thumb';
+    img.alt = p.num + '페이지 미리보기';
+    img.src = p.thumb;
+    row.appendChild(img);
+
+    var body = document.createElement('div');
+    body.className = 'fbody';
+    var name = document.createElement('div');
+    name.className = 'fname';
+    name.textContent = p.num + '페이지';
+    var meta = document.createElement('div');
+    meta.className = 'fmeta';
+    meta.textContent = p.w + ' × ' + p.h + ' · ' + fmtBytes(p.blob.size);
+    body.appendChild(name);
+    body.appendChild(meta);
+    row.appendChild(body);
+
+    var acts = document.createElement('div');
+    acts.className = 'fact';
+    var b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.className = 'mini';
+    b1.textContent = 'PNG';
+    b1.addEventListener('click', function(){
+      downloadBlob(p.blob, safeName(t3.name) + '_' + p.num + 'p.png');
+      toast(p.num + '페이지 저장 ✓');
+    });
+    var b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.className = 'mini';
+    b2.textContent = 'JPG';
+    b2.addEventListener('click', function(){ t3SaveJpg(p); });
+    acts.appendChild(b1);
+    acts.appendChild(b2);
+    row.appendChild(acts);
+
+    box.appendChild(row);
+  });
+}
+
+function t3SaveJpg(p){
+  if(!t3.pdfDoc) return;
+  t3.pdfDoc.getPage(p.num).then(function(page){
+    var vp = page.getViewport({ scale: p.scale });
+    var c = document.createElement('canvas');
+    c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+      return canvasToBlob(c, 'image/jpeg', 0.92);
+    });
+  }).then(function(blob){
+    downloadBlob(blob, safeName(t3.name) + '_' + p.num + 'p.jpg');
+    toast(p.num + '페이지 JPG 저장 ✓');
+  }).catch(function(e){ toast(e.message || 'JPG로 저장하지 못했어요'); });
+}
+
+function t3LoadPdf(file){
+  if(!file || t3.busy) return;
+  t3.busy = true;
+  t3.name = file.name || 'pdf';
+  t3Status('PDF 부품 준비 중…');
+  $('#t3Pages').innerHTML = '';
+  $('#t3AllWrap').hidden = true;
+
+  loadLib('pdfjs').then(function(){
+    libNoteOk();
+    if(window.pdfjsLib.GlobalWorkerOptions){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKERS[0];
+    }
+    t3Status('PDF 읽는 중…');
+    return file.arrayBuffer();
+  }).then(function(buf){
+    return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+  }).then(function(doc){
+    t3.pdfDoc = doc;
+    var total = doc.numPages;
+    if(total > 40){
+      t3Status('');
+      toast('페이지가 ' + total + '장이라 앞 40장만 바꿔요');
+    }
+    var limit = Math.min(total, 40);
+    var scale = parseFloat($('#t3Quality').value) || 2.5;
+    t3.pages = [];
+
+    var chain = Promise.resolve();
+    for(var n = 1; n <= limit; n++){
+      (function(num){
+        chain = chain.then(function(){
+          t3Status(num + ' / ' + limit + ' 페이지 변환 중…');
+          return doc.getPage(num).then(function(page){
+            var vp = page.getViewport({ scale: scale });
+            if(Math.max(vp.width, vp.height) > 4000){
+              var k = 4000 / Math.max(vp.width, vp.height);
+              vp = page.getViewport({ scale: scale * k });
+            }
+            var c = document.createElement('canvas');
+            c.width = Math.ceil(vp.width);
+            c.height = Math.ceil(vp.height);
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+              return canvasToBlob(c, 'image/png');
+            }).then(function(blob){
+              var tw = 300;
+              var th2 = Math.round(c.height * (tw / c.width));
+              var tc = document.createElement('canvas');
+              tc.width = tw; tc.height = Math.max(1, th2);
+              tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+              t3.pages.push({
+                num: num,
+                w: c.width,
+                h: c.height,
+                scale: scale,
+                blob: blob,
+                thumb: tc.toDataURL('image/jpeg', 0.7)
+              });
+              c.width = c.height = 0;
+            });
+          });
+        });
+      })(n);
+    }
+
+    return chain.then(function(){
+      t3Status('');
+      t3RenderPages();
+      $('#t3AllWrap').hidden = false;
+      toast(t3.pages.length + '페이지를 이미지로 만들었어요');
+    });
+  }).catch(function(err){
+    if(err && err.message === 'load-failed'){ t3Fail(); }
+    else {
+      t3Status('');
+      toast('PDF를 열지 못했어요. 암호가 걸린 PDF인지 확인해 주세요');
+    }
+  }).then(function(){
+    t3.busy = false;
+  });
+}
+
+$('#t3PdfFile').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  t3LoadPdf(f);
+  e.target.value = '';
+});
+$('#t3Quality').addEventListener('change', function(){
+  if(t3.pdfDoc) toast('화질을 바꿨으니 PDF를 다시 골라 주세요');
+});
+
+$('#t3All').addEventListener('click', function(){
+  if(!t3.pages.length) return;
+  var list = t3.pages.slice();
+  list.forEach(function(p, i){
+    setTimeout(function(){
+      downloadBlob(p.blob, safeName(t3.name) + '_' + p.num + 'p.png');
+    }, i * 420);
+  });
+  toast(list.length + '장 저장 중… 브라우저가 여러 개 저장을 물어볼 수 있어요');
+});
+
+/* --- 이미지 → PDF --- */
+function t3RenderImages(){
+  var box = $('#t3Imgs');
+  box.innerHTML = '';
+  if(!t3.images.length){
+    box.innerHTML = '<div class="empty"><span class="big">🖼️</span>사진을 고르면 순서를 바꿀 수 있어요</div>';
+    $('#t3MakeWrap').hidden = true;
+    return;
+  }
+  t3.images.forEach(function(item, idx){
+    var row = document.createElement('div');
+    row.className = 'file-row';
+
+    var prev = document.createElement('div');
+    prev.className = 'fname';
+    prev.textContent = (idx + 1) + '. ';
+
+    var img = document.createElement('img');
+    img.className = 'thumb';
+    img.alt = '';
+    img.src = item.thumb;
+    row.appendChild(img);
+
+    var body = document.createElement('div');
+    body.className = 'fbody';
+    var nm = document.createElement('div');
+    nm.className = 'fname';
+    nm.textContent = item.name;
+    var mt = document.createElement('div');
+    mt.className = 'fmeta';
+    mt.textContent = item.w + ' × ' + item.h + ' · ' + fmtBytes(item.size);
+    body.appendChild(nm);
+    body.appendChild(mt);
+    row.appendChild(body);
+
+    var acts = document.createElement('div');
+    acts.className = 'fact';
+    var up = document.createElement('button');
+    up.type = 'button'; up.className = 'mini'; up.textContent = '↑';
+    up.disabled = idx === 0;
+    up.addEventListener('click', function(){
+      var a = t3.images[idx]; t3.images[idx] = t3.images[idx - 1]; t3.images[idx - 1] = a;
+      t3RenderImages();
+    });
+    var down = document.createElement('button');
+    down.type = 'button'; down.className = 'mini'; down.textContent = '↓';
+    down.disabled = idx === t3.images.length - 1;
+    down.addEventListener('click', function(){
+      var a = t3.images[idx]; t3.images[idx] = t3.images[idx + 1]; t3.images[idx + 1] = a;
+      t3RenderImages();
+    });
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'mini warn'; del.textContent = '✕';
+    del.addEventListener('click', function(){
+      t3.images.splice(idx, 1);
+      t3RenderImages();
+    });
+    acts.appendChild(up); acts.appendChild(down); acts.appendChild(del);
+    row.appendChild(acts);
+    box.appendChild(row);
+  });
+  $('#t3MakeWrap').hidden = false;
+}
+
+function t3AddImages(files){
+  var list = Array.prototype.slice.call(files || []);
+  if(!list.length) return;
+  var chain = Promise.resolve();
+  list.forEach(function(file){
+    chain = chain.then(function(){
+      return loadImageFile(file).then(function(res){
+        var img = res.img;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var MAX = 2000;
+        var k = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * k));
+        var ch = Math.max(1, Math.round(h * k));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(res.url);
+
+        var tw = 46;
+        var tc = document.createElement('canvas');
+        tc.width = tw; tc.height = Math.max(1, Math.round(ch * tw / cw));
+        tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+
+        t3.images.push({
+          name: file.name || 'photo',
+          size: file.size || 0,
+          w: cw, h: ch,
+          jpg: c.toDataURL('image/jpeg', 0.9),
+          thumb: tc.toDataURL('image/jpeg', 0.7)
+        });
+        c.width = c.height = 0;
+      }).catch(function(e){ toast(e.message); });
+    });
+  });
+  chain.then(function(){
+    t3RenderImages();
+    toast(list.length + '장 추가했어요');
+  });
+}
+
+$('#t3ImgFile').addEventListener('change', function(e){
+  t3AddImages(e.target.files);
+  e.target.value = '';
+});
+
+$('#t3Make').addEventListener('click', function(){
+  if(!t3.images.length || t3.busy) return;
+  var btn = this;
+  btn.disabled = true;
+  t3.busy = true;
+  var fit = $('#t3Fit').value;
+  loadLib('jspdf').then(function(){
+    var JsPDF = window.jspdf.jsPDF;
+    var pdf = null;
+    t3.images.forEach(function(item, i){
+      var iw = item.w, ih = item.h;
+      if(fit === 'fit'){
+        var cap = 842;
+        var k = Math.min(1, cap / Math.max(iw, ih));
+        var pw = Math.round(iw * k), ph = Math.round(ih * k);
+        var orient = pw >= ph ? 'landscape' : 'portrait';
+        if(!pdf) pdf = new JsPDF({ unit: 'pt', format: [pw, ph], orientation: orient, compress: true });
+        else pdf.addPage([pw, ph], orient);
+        pdf.addImage(item.jpg, 'JPEG', 0, 0, pw, ph, undefined, 'FAST');
+      } else {
+        if(!pdf) pdf = new JsPDF({ unit: 'pt', format: 'a4', compress: true });
+        else pdf.addPage('a4', 'p');
+        var pw2 = pdf.internal.pageSize.getWidth();
+        var ph2 = pdf.internal.pageSize.getHeight();
+        var m = Math.max(18, Math.min(pw2, ph2) * 0.06);
+        var s = Math.min((pw2 - 2 * m) / iw, (ph2 - 2 * m) / ih);
+        var w2 = iw * s, h2 = ih * s;
+        pdf.addImage(item.jpg, 'JPEG', (pw2 - w2) / 2, (ph2 - h2) / 2, w2, h2, undefined, 'FAST');
+      }
+    });
+    var name = t3.images.length === 1 ? safeName(t3.images[0].name) : 'more_eun_사진모음';
+    pdf.save(name + '.pdf');
+    toast(t3.images.length + '장을 PDF로 묶었어요');
+  }).catch(function(){ t3Fail(); }).then(function(){
+    btn.disabled = false;
+    t3.busy = false;
+  });
+});
+
+t3RenderImages();
+
+/* =====================================================================
+   4) 이미지 압축·변환
+   ===================================================================== */
+var t4 = { files: [], fmt: 'image/jpeg', maxW: 0, q: 0.82, results: [], running: false };
+
+$('#t4File').addEventListener('change', function(e){
+  t4.files = Array.prototype.slice.call(e.target.files || []);
+  e.target.value = '';
+  t4.results = [];
+  $('#t4Run').disabled = t4.files.length === 0;
+  if(t4.files.length){
+    $('#t4List').innerHTML = '<p class="hint">' + t4.files.length + '장 선택됨 · 설정을 고르고 압축하기를 눌러 주세요</p>';
+  } else {
+    $('#t4List').innerHTML = '';
+  }
+});
+
+$('#t4Q').addEventListener('input', function(){
+  t4.q = (+this.value) / 100;
+  $('#t4Qv').textContent = this.value + '%';
+});
+$('#t4W').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-w]');
+  if(!b) return;
+  t4.maxW = +b.getAttribute('data-w');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+});
+$('#t4F').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-f]');
+  if(!b || b.disabled) return;
+  t4.fmt = b.getAttribute('data-f');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+});
+
+function scaleCanvas(src, targetW, targetH){
+  var cur = src;
+  while(cur.width / 2 >= targetW && cur.width > 2){
+    var t = document.createElement('canvas');
+    t.width = Math.max(1, Math.round(cur.width / 2));
+    t.height = Math.max(1, Math.round(cur.height / 2));
+    var tc = t.getContext('2d');
+    tc.imageSmoothingEnabled = true;
+    tc.imageSmoothingQuality = 'high';
+    tc.drawImage(cur, 0, 0, t.width, t.height);
+    cur = t;
+  }
+  var out = document.createElement('canvas');
+  out.width = Math.max(1, targetW);
+  out.height = Math.max(1, targetH);
+  var ctx = out.getContext('2d');
+  if(t4.fmt === 'image/jpeg'){
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, out.width, out.height);
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(cur, 0, 0, out.width, out.height);
+  return out;
+}
+
+function t4Render(){
+  var box = $('#t4List');
+  box.innerHTML = '';
+  if(!t4.results.length) return;
+  var totalIn = 0, totalOut = 0;
+
+  t4.results.forEach(function(r){
+    totalIn += r.inSize;
+    totalOut += r.outSize;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+
+    var img = document.createElement('img');
+    img.className = 'thumb';
+    img.alt = '';
+    img.src = r.thumb;
+    row.appendChild(img);
+
+    var body = document.createElement('div');
+    body.className = 'fbody';
+    var nm = document.createElement('div');
+    nm.className = 'fname';
+    nm.textContent = r.name;
+    var mt = document.createElement('div');
+    mt.className = 'fmeta';
+    var pct = r.inSize > 0 ? Math.round((1 - r.outSize / r.inSize) * 100) : 0;
+    mt.innerHTML = fmtBytes(r.inSize) + ' → <b>' + fmtBytes(r.outSize) + '</b> ' +
+      (pct > 0 ? '<span class="saved">' + pct + '%↓</span>' : '<span class="badge-mini warn">커짐</span>');
+    body.appendChild(nm);
+    body.appendChild(mt);
+
+    var badge = document.createElement('div');
+    badge.style.marginTop = '3px';
+    if(r.outSize <= 1024 * 1024){
+      badge.innerHTML = '<span class="badge-mini">OGQ · 블로그 1MB 이하 ✓</span>';
+    } else {
+      badge.innerHTML = '<span class="badge-mini warn">1MB 넘음 · 더 낮춰 보세요</span>';
+    }
+    body.appendChild(badge);
+    row.appendChild(body);
+
+    var acts = document.createElement('div');
+    acts.className = 'fact';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mini';
+    b.textContent = '저장';
+    b.addEventListener('click', function(){
+      downloadBlob(r.blob, r.outName);
+      toast(fmtBytes(r.blob.size) + ' 저장 ✓');
+    });
+    acts.appendChild(b);
+    row.appendChild(acts);
+    box.appendChild(row);
+  });
+
+  var sum = document.createElement('div');
+  sum.className = 'kvbox';
+  sum.innerHTML =
+    '<div class="kv"><span>전체</span><span>' + fmtBytes(totalIn) + ' → ' + fmtBytes(totalOut) + '</span></div>' +
+    '<div class="kv"><span>절약</span><span>' + (totalIn > 0 ? Math.round((1 - totalOut / totalIn) * 100) : 0) + '%</span></div>';
+  box.appendChild(sum);
+
+  var row2 = document.createElement('div');
+  row2.className = 'row btns';
+  var all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'btn';
+  all.textContent = '전체 저장 (' + t4.results.length + '장)';
+  all.addEventListener('click', function(){
+    t4.results.forEach(function(r, i){
+      setTimeout(function(){ downloadBlob(r.blob, r.outName); }, i * 420);
+    });
+    toast(t4.results.length + '장 저장 중… 여러 장은 브라우저가 한 번 물어봐요');
+  });
+  row2.appendChild(all);
+  box.appendChild(row2);
+}
+
+$('#t4Run').addEventListener('click', function(){
+  if(!t4.files.length || t4.running) return;
+  t4.running = true;
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = '압축 중…';
+  t4.results = [];
+  var ext = t4.fmt === 'image/png' ? 'png' : (t4.fmt === 'image/webp' ? 'webp' : 'jpg');
+  var chain = Promise.resolve();
+
+  t4.files.forEach(function(file, idx){
+    chain = chain.then(function(){
+      return loadImageFile(file).then(function(res){
+        var img = res.img;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var tw = t4.maxW > 0 ? Math.min(t4.maxW, w) : w;
+        var th = Math.max(1, Math.round(h * (tw / w)));
+        var c = scaleCanvas(img, tw, th);
+        URL.revokeObjectURL(res.url);
+        return canvasToBlob(c, t4.fmt, t4.fmt === 'image/png' ? undefined : t4.q).then(function(blob){
+          var tc = document.createElement('canvas');
+          var ts = 46;
+          tc.width = ts; tc.height = Math.max(1, Math.round(th * ts / tw));
+          tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+          t4.results.push({
+            name: file.name || ('photo' + (idx + 1)),
+            inSize: file.size || 0,
+            outSize: blob.size,
+            blob: blob,
+            outName: safeName(file.name) + '_' + (t4.maxW > 0 ? t4.maxW : 'full') + '.' + ext,
+            thumb: tc.toDataURL('image/jpeg', 0.7)
+          });
+          c.width = c.height = 0;
+        });
+      }).catch(function(e){
+        toast(e.message || '일부 사진을 처리하지 못했어요');
+      });
+    });
+  });
+
+  chain.then(function(){
+    btn.disabled = false;
+    btn.textContent = '압축하기';
+    t4.running = false;
+    t4Render();
+    if(t4.results.length) toast(t4.results.length + '장 압축 완료');
+  });
+});
+
+/* =====================================================================
+   5) QR
+   ===================================================================== */
+var t5 = { mode: 'text', sec: 'WPA', size: 512 };
+
+function t5WifiString(){
+  var ssid = $('#t5Ssid').value.trim();
+  var pw = $('#t5Pw').value;
+  var hidden = $('#t5Hidden').checked;
+  if(!ssid) return '';
+  function esc(s){
+    return String(s).replace(/([\\;,":])/g, '\\$1');
+  }
+  var out = 'WIFI:T:' + t5.sec + ';S:' + esc(ssid) + ';';
+  if(t5.sec !== 'nopass') out += 'P:' + esc(pw) + ';';
+  if(hidden) out += 'H:true;';
+  out += ';';
+  return out;
+}
+
+function t5Data(){
+  if(t5.mode === 'wifi') return t5WifiString();
+  return ($('#t5Input').value || '').trim();
+}
+
+function t5Build(){
+  var cv = $('#t5Canvas');
+  var ctx = cv.getContext('2d');
+  var data = t5Data();
+  var status = $('#t5Status');
+
+  if(!data){
+    cv.width = cv.height = 240;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 240, 240);
+    ctx.fillStyle = '#c4bcd8';
+    ctx.font = '600 13px Pretendard,-apple-system,system-ui,sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(t5.mode === 'wifi' ? '와이파이 이름을 입력하세요' : '링크나 글자를 입력하세요', 120, 120);
+    status.textContent = '내용을 입력하면 QR이 바로 만들어져요.';
+    $('#t5Save').disabled = true;
+    return;
+  }
+
+  if(typeof window.qrcode !== 'function'){
+    status.textContent = 'QR 엔진을 불러오지 못했어요. 페이지를 새로 열어 주세요.';
+    $('#t5Save').disabled = true;
+    return;
+  }
+
+  try{
+    window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
+    var qr = window.qrcode(0, 'M');
+    qr.addData(data);
+    qr.make();
+  }catch(err){
+    status.textContent = '내용이 너무 길어 QR로 만들 수 없어요. 조금 줄여 주세요.';
+    $('#t5Save').disabled = true;
+    return;
+  }
+
+  var count = qr.getModuleCount();
+  var quiet = 4;
+  var cell = Math.max(1, Math.floor(t5.size / (count + quiet * 2)));
+  var px = cell * (count + quiet * 2);
+  cv.width = px; cv.height = px;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, px, px);
+  ctx.fillStyle = '#141024';
+  for(var r = 0; r < count; r++){
+    for(var c = 0; c < count; c++){
+      if(qr.isDark(r, c)){
+        ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+      }
+    }
+  }
+  $('#t5Save').disabled = false;
+  if(t5.mode === 'wifi'){
+    status.textContent = '휴대폰 카메라로 찍으면 와이파이에 바로 연결돼요.';
+  } else {
+    status.textContent = '카메라로 찍으면 ' + count + '×' + count + ' 모듈 QR이 열려요.';
+  }
+}
+
+$('#t5Mode').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-m]');
+  if(!b) return;
+  t5.mode = b.getAttribute('data-m');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  $('#t5Text').hidden = t5.mode !== 'text';
+  $('#t5Wifi').hidden = t5.mode !== 'wifi';
+  t5Build();
+});
+$('#t5Sec').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-s]');
+  if(!b) return;
+  t5.sec = b.getAttribute('data-s');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  $('#t5Pw').disabled = t5.sec === 'nopass';
+  t5Build();
+});
+$('#t5Size').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-sz]');
+  if(!b) return;
+  t5.size = +b.getAttribute('data-sz');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  t5Build();
+});
+var t5Timer = null;
+['#t5Input', '#t5Ssid', '#t5Pw'].forEach(function(sel){
+  $(sel).addEventListener('input', function(){
+    clearTimeout(t5Timer);
+    t5Timer = setTimeout(t5Build, 250);
+  });
+});
+$('#t5Hidden').addEventListener('change', t5Build);
+
+$('#t5Save').addEventListener('click', function(){
+  var cv = $('#t5Canvas');
+  canvasToBlob(cv, 'image/png').then(function(blob){
+    var label = t5.mode === 'wifi' ? 'wifi' : 'text';
+    downloadBlob(blob, 'more_eun_QR_' + label + '_' + cv.width + '.png');
+    toast('QR 저장 ✓');
+  }).catch(function(e){ toast(e.message); });
+});
+t5Build();
+
+/* =====================================================================
+   6) 비율 리사이즈
+   ===================================================================== */
+var RATIOS = {
+  '1:1': { w: 1080, h: 1080 },
+  '4:5': { w: 1080, h: 1350 },
+  '16:9': { w: 1920, h: 1080 },
+  '9:16': { w: 1080, h: 1920 }
+};
+var t6 = { img: null, file: null, ratio: '1:1', bg: 'white', scale: 1 };
+
+function t6Draw(){
+  var cv = $('#t6Canvas');
+  if(!t6.img) return;
+  var base = RATIOS[t6.ratio];
+  var tw = Math.round(base.w * t6.scale);
+  var th = Math.round(base.h * t6.scale);
+  cv.width = tw; cv.height = th;
+  var ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, tw, th);
+
+  if(t6.bg === 'white'){
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, tw, th);
+  } else if(t6.bg === 'pink'){
+    var g = ctx.createLinearGradient(0, 0, tw, th);
+    g.addColorStop(0, '#ffeaf2');
+    g.addColorStop(1, '#f3eaff');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, tw, th);
+  } else {
+    /* 블러 배경은 캔버스 밖으로 여유를 두고 그려야 가장자리가 투명하게 비지 않는다 */
+    var blurPx = Math.max(8, Math.round(Math.min(tw, th) * 0.03));
+    var pad = blurPx * 3;
+    var ow = tw + pad * 2, oh = th + pad * 2;
+    var off = document.createElement('canvas');
+    off.width = ow; off.height = oh;
+    var oc = off.getContext('2d');
+    var cover = Math.max(ow / t6.img.width, oh / t6.img.height);
+    var cw = t6.img.width * cover, ch = t6.img.height * cover;
+    oc.filter = 'blur(' + blurPx + 'px)';
+    oc.drawImage(t6.img, (ow - cw) / 2, (oh - ch) / 2, cw, ch);
+    ctx.drawImage(off, -pad, -pad);
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    ctx.fillRect(0, 0, tw, th);
+  }
+
+  var s = Math.min(tw / t6.img.width, th / t6.img.height);
+  var dw = t6.img.width * s, dh = t6.img.height * s;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(t6.img, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+  $('#t6Dim').textContent = '결과 ' + tw + ' × ' + th + 'px · 사진은 잘리지 않고 가운데 담겨요';
+}
+
+function t6Load(file){
+  if(!file) return;
+  loadImageFile(file).then(function(res){
+    var img = res.img;
+    var MAX = 3200;
+    var k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    if(k < 1){
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      t6.img = c;
+    } else {
+      t6.img = img;
+    }
+    URL.revokeObjectURL(res.url);
+    t6.file = file;
+    $('#t6Drop').hidden = true;
+    $('#t6Editor').hidden = false;
+    t6Draw();
+  }).catch(function(e){ toast(e.message); });
+}
+
+$('#t6File').addEventListener('change', function(e){
+  t6Load(e.target.files && e.target.files[0]);
+  e.target.value = '';
+});
+$('#t6Other').addEventListener('click', function(){ $('#t6File').click(); });
+$('#t6Ratio').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-r]');
+  if(!b) return;
+  t6.ratio = b.getAttribute('data-r');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  t6Draw();
+});
+$('#t6Bg').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-bg]');
+  if(!b) return;
+  t6.bg = b.getAttribute('data-bg');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  t6Draw();
+});
+$('#t6Size').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-sz]');
+  if(!b) return;
+  t6.scale = parseFloat(b.getAttribute('data-sz'));
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  t6Draw();
+});
+
+function t6Save(type){
+  if(!t6.img) return;
+  var cv = $('#t6Canvas');
+  canvasToBlob(cv, type, type === 'image/jpeg' ? 0.92 : undefined).then(function(blob){
+    var ext = type === 'image/jpeg' ? 'jpg' : 'png';
+    downloadBlob(blob, safeName(t6.file && t6.file.name) + '_' + t6.ratio.replace(':', 'x') + '.' + ext);
+    toast(fmtBytes(blob.size) + ' 저장 ✓');
+  }).catch(function(e){ toast(e.message); });
+}
+$('#t6Png').addEventListener('click', function(){ t6Save('image/png'); });
+$('#t6Jpg').addEventListener('click', function(){ t6Save('image/jpeg'); });
+
+/* =====================================================================
+   7) 워터마크
+   ===================================================================== */
+var t7 = { items: [], preset: '@more.eun', pos: 'br', op: 0.7, size: 5, logo: null, logoName: '' };
+
+function t7Text(){
+  if(t7.preset === 'custom') return ($('#t7Text').value || '').trim();
+  return t7.preset;
+}
+
+function t7DrawMark(ctx, w, h){
+  var text = t7Text();
+  var alpha = t7.op;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  if(t7.logo){
+    var lw = w * (t7.size / 100) * 3;
+    lw = Math.max(40, Math.min(lw, w * 0.6));
+    var lh = lw * (t7.logo.height / t7.logo.width);
+    var mx = Math.round(w * 0.035), my = Math.round(h * 0.035);
+    var lx, ly;
+    if(t7.pos === 'br'){ lx = w - lw - mx; ly = h - lh - my; }
+    else if(t7.pos === 'bl'){ lx = mx; ly = h - lh - my; }
+    else { lx = (w - lw) / 2; ly = (h - lh) / 2; }
+    if(t7.pos === 'tile'){
+      var stepX = lw * 1.8, stepY = lh * 2.6;
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-Math.PI / 9);
+      for(var y = -h; y < h; y += stepY){
+        for(var x = -w; x < w; x += stepX){
+          ctx.drawImage(t7.logo, x, y, lw, lh);
+        }
+      }
+      ctx.restore();
+    } else {
+      ctx.drawImage(t7.logo, lx, ly, lw, lh);
+    }
+    ctx.restore();
+    return;
+  }
+
+  if(!text){ ctx.restore(); return; }
+
+  var font = Math.max(11, Math.round(w * (t7.size / 100)));
+  ctx.font = '800 ' + font + 'px "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(20,16,36,.55)';
+  ctx.shadowBlur = Math.max(2, font * 0.22);
+  ctx.shadowOffsetY = Math.max(1, font * 0.05);
+
+  var m = Math.round(w * 0.035);
+  var tw = ctx.measureText(text).width;
+
+  if(t7.pos === 'tile'){
+    ctx.textAlign = 'left';
+    var stepX2 = Math.max(tw * 2.2, w * 0.28);
+    var stepY2 = Math.max(font * 4.5, h * 0.14);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-Math.PI / 9);
+    var i = 0;
+    for(var yy = -h * 1.2; yy < h * 1.2; yy += stepY2){
+      var off = (i % 2) ? stepX2 / 2 : 0;
+      for(var xx = -w * 1.2; xx < w * 1.2; xx += stepX2){
+        ctx.fillText(text, xx + off, yy);
+      }
+      i++;
+    }
+    ctx.restore();
+  } else {
+    var x, y;
+    ctx.textAlign = 'left';
+    if(t7.pos === 'br'){ x = w - tw - m; y = h - m; }
+    else if(t7.pos === 'bl'){ x = m; y = h - m; }
+    else { x = (w - tw) / 2; y = (h + font * 0.34) / 2; ctx.textAlign = 'center'; x = w / 2; }
+    ctx.fillText(text, x, y);
+  }
+  ctx.restore();
+}
+
+function t7Preview(){
+  var box = $('#t7Canvas');
+  if(!t7.items.length) return;
+  var src = t7.items[0].img;
+  var MAX = 900;
+  var k = Math.min(1, MAX / Math.max(src.naturalWidth, src.naturalHeight));
+  var w = Math.round(src.naturalWidth * k), h = Math.round(src.naturalHeight * k);
+  box.width = w; box.height = h;
+  var ctx = box.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(src, 0, 0, w, h);
+  t7DrawMark(ctx, w, h);
+  $('#t7Info').textContent = t7.items.length + '장 · 첫 장 미리보기 (' + w + '×' + h + ')';
+}
+
+function t7Add(files){
+  var list = Array.prototype.slice.call(files || []);
+  if(!list.length) return;
+  var chain = Promise.resolve();
+  list.forEach(function(file){
+    chain = chain.then(function(){
+      return loadImageFile(file).then(function(res){
+        t7.items.push({ file: file, img: res.img, url: res.url });
+      }).catch(function(e){ toast(e.message); });
+    });
+  });
+  chain.then(function(){
+    var drop = $('#t7Drop');
+    if(drop) drop.hidden = true;
+    $('#t7Editor').hidden = false;
+    t7Preview();
+    toast(t7.items.length + '장 준비했어요');
+  });
+}
+
+$('#t7File').addEventListener('change', function(e){
+  t7Add(e.target.files);
+  e.target.value = '';
+});
+$('#t7Other').addEventListener('click', function(){ $('#t7File').click(); });
+
+$('#t7Preset').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-p]');
+  if(!b) return;
+  t7.preset = b.getAttribute('data-p');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  if(t7.preset !== 'custom') $('#t7Text').value = t7.preset;
+  $('#t7Text').disabled = false;
+  t7Preview();
+});
+$('#t7Text').addEventListener('input', function(){
+  t7.preset = 'custom';
+  var btns = $$('button', $('#t7Preset'));
+  btns.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-p') === 'custom' ? 'true' : 'false'); });
+  t7Preview();
+});
+$('#t7Pos').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-pos]');
+  if(!b) return;
+  t7.pos = b.getAttribute('data-pos');
+  $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  t7Preview();
+});
+$('#t7Op').addEventListener('input', function(){
+  t7.op = (+this.value) / 100;
+  $('#t7OpV').textContent = this.value + '%';
+  t7Preview();
+});
+$('#t7Size').addEventListener('input', function(){
+  t7.size = +this.value;
+  $('#t7SizeV').textContent = this.value + '%';
+  t7Preview();
+});
+
+$('#t7LogoPick').addEventListener('click', function(){ $('#t7Logo').click(); });
+$('#t7Logo').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  loadImageFile(f).then(function(res){
+    t7.logo = res.img;
+    t7.logoName = f.name;
+    $('#t7LogoNote').hidden = false;
+    $('#t7LogoNote').textContent = '로고 ' + f.name + ' 사용 중 · 문구 대신 로고가 찍혀요';
+    $('#t7LogoClear').hidden = false;
+    t7Preview();
+  }).catch(function(err){ toast(err.message); });
+});
+$('#t7LogoClear').addEventListener('click', function(){
+  t7.logo = null;
+  t7.logoName = '';
+  $('#t7LogoNote').hidden = true;
+  $('#t7LogoClear').hidden = true;
+  t7Preview();
+});
+
+function t7Render(item, cb){
+  var img = item.img;
+  var w = img.naturalWidth, h = img.naturalHeight;
+  var MAX = 2600;
+  var k = Math.min(1, MAX / Math.max(w, h));
+  var cw = Math.round(w * k), ch = Math.round(h * k);
+  var c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  var ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0, cw, ch);
+  t7DrawMark(ctx, cw, ch);
+  canvasToBlob(c, 'image/jpeg', 0.92).then(function(blob){
+    c.width = c.height = 0;
+    cb(blob);
+  }).catch(function(e){ cb(null); toast(e.message); });
+}
+
+function t7SaveOne(item, idx){
+  t7Render(item, function(blob){
+    if(!blob) return;
+    downloadBlob(blob, safeName(item.file.name) + '_워터마크.jpg');
+    toast('저장 ✓');
+  });
+}
+
+$('#t7Save').addEventListener('click', function(){
+  if(!t7.items.length) return;
+  var list = t7.items.slice();
+  toast(list.length + '장 저장 중… 브라우저가 여러 개 저장을 물어볼 수 있어요');
+  list.forEach(function(item, i){
+    setTimeout(function(){
+      t7Render(item, function(blob){
+        if(blob) downloadBlob(blob, safeName(item.file.name) + '_워터마크.jpg');
+      });
+    }, i * 600);
+  });
+});
+$('#t7First').addEventListener('click', function(){
+  if(t7.items.length) t7SaveOne(t7.items[0], 0);
+});
+
+/* =====================================================================
+   misc
+   ===================================================================== */
+window.addEventListener('error', function(e){
+  if(e && e.message) console.warn('[toolbox]', e.message);
+});
+
+})();
+</script>
+</body>
+</html>
