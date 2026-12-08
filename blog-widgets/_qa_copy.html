@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모어은 블로그 버튼 위젯 — 복사용 코드 5종</title>
+<style>
+  :root{
+    --pink:#e8467f; --pink-soft:#fde8ef; --line:#ead9e0; --ink:#231a1e; --sub:#6f6167;
+    --mint:#e9f7f2; --gold:#f3c86a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 18px 60px;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:#fbf7f9; color:var(--ink); -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.4px}
+  .lead{color:var(--sub);font-size:14px;line-height:1.65;margin:0 0 18px}
+  .steps{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 22px;
+    font-size:13.5px;line-height:1.9;color:#3c3036;
+  }
+  .steps b{color:var(--pink)}
+  .steps ol{margin:6px 0 0;padding-left:18px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 14px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .card.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .thumb{
+    width:170px;height:60px;flex:0 0 170px;border-radius:10px;display:block;
+    background:repeating-conic-gradient(#f4eef1 0% 25%, #fff 0% 50%) 50% / 12px 12px;
+  }
+  .meta{flex:1 1 260px;min-width:0}
+  .name{font-weight:700;font-size:15.5px;margin:0 0 3px;letter-spacing:-.2px}
+  .no{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+  .target{font-size:12.5px;color:var(--sub);word-break:break-all;line-height:1.5;margin:0}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace}
+  pre{
+    margin:12px 0 0;padding:12px 13px;background:#f7f1f4;border:1px solid #efe2e8;border-radius:10px;
+    font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-all;color:#33262c;
+  }
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button{
+    font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:9px 16px;cursor:pointer;
+    border:1px solid var(--pink);background:var(--pink);color:#fff;transition:.15s;
+  }
+  button.ghost{background:#fff;color:var(--pink)}
+  button.ok{background:#1f9d6b;border-color:#1f9d6b}
+  button:active{transform:translateY(1px)}
+  h2{font-size:16px;margin:30px 0 10px;letter-spacing:-.3px}
+  .preview{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+  }
+  .preview .ttl{font-size:12.5px;color:var(--sub);margin-bottom:2px}
+  .preview img{width:170px;height:60px;display:block}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+  summary{cursor:pointer;font-weight:700;font-size:14px}
+  details pre{margin-top:10px}
+  .note{font-size:12.5px;color:var(--sub);line-height:1.8;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+  .note b{color:#3c3036}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;color:#177a52;background:var(--mint);border-radius:999px;padding:3px 10px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>모어은 블로그 버튼 위젯 — 복사용 코드 5종</h1>
+  <p class="lead">버튼 이미지는 이미 GitHub에 올려 두었고, 주소 5개 모두 정상(HTTP 200) 확인했습니다.<br>
+  아래 <b>[코드 복사]</b>만 누르고 네이버 블로그에 붙여넣으면 됩니다.</p>
+
+  <div class="steps">
+    <b>PC 네이버 블로그에 넣는 순서</b>
+    <ol>
+      <li>blog.naver.com/more_eun 로그인 → <b>[관리]</b> → <b>[레이아웃 설정]</b></li>
+      <li>왼쪽 위젯 목록에서 <b>[위젯 직접 등록]</b>을 끌어다 오른쪽 원하는 자리에 놓기</li>
+      <li>위젯 제목(예: 모어은 메뉴)을 쓰고 내용 칸에 코드를 <b>하나씩</b> 붙여넣기</li>
+      <li><b>[확인] → [저장]</b> → 미리보기로 버튼이 보이는지 확인</li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="card top">
+      <img class="thumb" src="https://moreeun5.github.io/blog-widgets/btn_1_all.png" alt="전체보기 버튼">
+      <div class="meta">
+        <p class="name"><span class="no">1</span>전체보기</p>
+        <p class="target">→ blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=0</p>
+      </div>
+    </div>
+    <pre id="c1">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=0"&gt;&lt;img src="https://moreeun5.github.io/blog-widgets/btn_1_all.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('c1',this)">코드 복사</button>
+      <button class="ghost" onclick="window.open('https://blog.naver.com/PostList.naver?blogId=more_eun&categoryNo=0','_blank')">연결 확인</button></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="card top">
+      <img class="thumb" src="https://moreeun5.github.io/blog-widgets/btn_2_zzantech.png" alt="짠테크 파이프라인 버튼">
+      <div class="meta">
+        <p class="name"><span class="no">2</span>짠테크 파이프라인</p>
+        <p class="target">→ blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=2</p>
+      </div>
+    </div>
+    <pre id="c2">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=2"&gt;&lt;img src="https://moreeun5.github.io/blog-widgets/btn_2_zzantech.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('c2',this)">코드 복사</button>
+      <button class="ghost" onclick="window.open('https://blog.naver.com/PostList.naver?blogId=more_eun&categoryNo=2','_blank')">연결 확인</button></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="card top">
+      <img class="thumb" src="https://moreeun5.github.io/blog-widgets/btn_3_routine.png" alt="직장인 갓생 루틴 버튼">
+      <div class="meta">
+        <p class="name"><span class="no">3</span>직장인 갓생 루틴</p>
+        <p class="target">→ blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=3</p>
+      </div>
+    </div>
+    <pre id="c3">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=3"&gt;&lt;img src="https://moreeun5.github.io/blog-widgets/btn_3_routine.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('c3',this)">코드 복사</button>
+      <button class="ghost" onclick="window.open('https://blog.naver.com/PostList.naver?blogId=more_eun&categoryNo=3','_blank')">연결 확인</button></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="card top">
+      <img class="thumb" src="https://moreeun5.github.io/blog-widgets/btn_4_study.png" alt="배움 기록 버튼">
+      <div class="meta">
+        <p class="name"><span class="no">4</span>배움 기록</p>
+        <p class="target">→ blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=1</p>
+      </div>
+    </div>
+    <pre id="c4">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=1"&gt;&lt;img src="https://moreeun5.github.io/blog-widgets/btn_4_study.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('c4',this)">코드 복사</button>
+      <button class="ghost" onclick="window.open('https://blog.naver.com/PostList.naver?blogId=more_eun&categoryNo=1','_blank')">연결 확인</button></div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="card top">
+      <img class="thumb" src="https://moreeun5.github.io/blog-widgets/btn_5_insta.png" alt="인스타그램 버튼">
+      <div class="meta">
+        <p class="name"><span class="no">5</span>인스타 @more.eun <span style="font-size:12px;color:#6f6167;font-weight:400">(새 창으로 열림)</span></p>
+        <p class="target">→ instagram.com/more.eun</p>
+      </div>
+    </div>
+    <pre id="c5">&lt;a href="https://www.instagram.com/more.eun" target="_blank"&gt;&lt;img src="https://moreeun5.github.io/blog-widgets/btn_5_insta.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('c5',this)">코드 복사</button>
+      <button class="ghost" onclick="window.open('https://www.instagram.com/more.eun','_blank')">연결 확인</button></div>
+  </div>
+
+  <h2>블로그에서 이렇게 보입니다 <span class="badge">이미지 5장 모두 HTTP 200</span></h2>
+  <div class="preview">
+    <div class="ttl">위젯 폭 170px 세로 배치 예시</div>
+    <img src="https://moreeun5.github.io/blog-widgets/btn_1_all.png" alt="전체보기">
+    <img src="https://moreeun5.github.io/blog-widgets/btn_2_zzantech.png" alt="짠테크 파이프라인">
+    <img src="https://moreeun5.github.io/blog-widgets/btn_3_routine.png" alt="직장인 갓생 루틴">
+    <img src="https://moreeun5.github.io/blog-widgets/btn_4_study.png" alt="배움 기록">
+    <img src="https://moreeun5.github.io/blog-widgets/btn_5_insta.png" alt="인스타 @more.eun">
+  </div>
+
+  <details>
+    <summary>혹시 이미지가 안 보일 때 — 플랜 B (주소만 다른 같은 코드)</summary>
+    <p class="lead" style="margin:10px 0 0">GitHub 원본(raw) 주소로 바꾼 코드입니다. 아래 버튼으로 복사해 위와 똑같이 붙여넣으세요.</p>
+    <pre id="r1">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=0"&gt;&lt;img src="https://raw.githubusercontent.com/moreeun5/moreeun5.github.io/main/blog-widgets/btn_1_all.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('r1',this)">1) 전체보기 복사</button></div>
+    <pre id="r2">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=2"&gt;&lt;img src="https://raw.githubusercontent.com/moreeun5/moreeun5.github.io/main/blog-widgets/btn_2_zzantech.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('r2',this)">2) 짠테크 파이프라인 복사</button></div>
+    <pre id="r3">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=3"&gt;&lt;img src="https://raw.githubusercontent.com/moreeun5/moreeun5.github.io/main/blog-widgets/btn_3_routine.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('r3',this)">3) 직장인 갓생 루틴 복사</button></div>
+    <pre id="r4">&lt;a href="https://blog.naver.com/PostList.naver?blogId=more_eun&amp;categoryNo=1"&gt;&lt;img src="https://raw.githubusercontent.com/moreeun5/moreeun5.github.io/main/blog-widgets/btn_4_study.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('r4',this)">4) 배움 기록 복사</button></div>
+    <pre id="r5">&lt;a href="https://www.instagram.com/more.eun" target="_blank"&gt;&lt;img src="https://raw.githubusercontent.com/moreeun5/moreeun5.github.io/main/blog-widgets/btn_5_insta.png" border="0" width="170" height="60"&gt;&lt;/a&gt;</pre>
+    <div class="row"><button onclick="copyCode('r5',this)">5) 인스타 복사</button></div>
+  </details>
+
+  <div class="note">
+    <b>확인된 것</b> — 버튼 5장 모두 GitHub에 올라갔고 주소 5개 모두 HTTP 200(이미지 PNG)으로 열립니다.
+    블로그 카테고리도 실제로 열어 이름을 맞춰 봤습니다(2=짠테크 파이프라인, 3=직장인 갓생 루틴, 1=배움 기록).<br>
+    <b>주의</b> — 코드 안의 주소·따옴표를 고치면 이미지가 깨집니다. 통째로 복사하세요.<br>
+    위젯 내용 칸이 짧아 5개가 한 번에 안 들어가면 [위젯 직접 등록]을 5번 만들어 하나씩 넣으면 됩니다.<br>
+    나중에 버튼 디자인을 바꾸고 싶으면 같은 파일 이름으로 GitHub에 덮어 올리면 블로그 코드는 그대로여도 자동으로 바뀝니다(브라우저 캐시로 최대 몇 시간 늦을 수 있음).
+  </div>
+</div>
+
+<script>
+function fallbackCopy(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  if (ok) { done(); }
+  else { alert('자동 복사가 막혀 있습니다. 코드를 길게 눌러 직접 선택한 뒤 Ctrl+C(맥은 Cmd+C) 해 주세요.'); }
+}
+function copyCode(id, btn){
+  var el = document.getElementById(id);
+  var text = el.innerText.replace(/\u00a0/g,' ');
+  var label = btn.textContent;
+  var done = function(){
+    btn.textContent = '복사됨 ✓';
+    btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent = label; btn.classList.remove('ok'); }, 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+</script>
+</body>
+</html>
