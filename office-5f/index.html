@@ -294,7 +294,7 @@ h1,h2,h3,p{margin:0}
       <div class="tb-title">모어은 AI 오피스</div>
     </div>
     <div class="tb-right">
-      <span class="tb-live"><i></i>6층 풀가동</span>
+      <span class="tb-live"><i></i>7층 풀가동</span>
       <span class="tb-time" id="syncClock">기준 12.13</span>
     </div>
   </header>
@@ -307,7 +307,7 @@ h1,h2,h3,p{margin:0}
 
   <div class="act-strip">
     <div class="act-tabs">
-      <button type="button" class="act-tab on" data-view="building">🏢 6층 오피스</button>
+      <button type="button" class="act-tab on" data-view="building">🏢 7층 오피스</button>
       <button type="button" class="act-tab" data-view="chat">💬 협업 메모 (<span id="memoCnt">3</span>)</button>
     </div>
     <div class="act-btns">
@@ -361,10 +361,10 @@ h1,h2,h3,p{margin:0}
 
   var FLOORS = [
     {
-      id:'6f', floor:'6F', name:'옥상 정원', room:'rooftop', img:'room_6f.png',
-      eyebrow:'ROOFTOP · DALNIM GARDEN',
+      id:'7f', floor:'7F', name:'옥상 정원', room:'rooftop', img:'room_6f.png',
+      eyebrow:'7F ROOFTOP · DALNIM GARDEN',
       sub:'달님이 산책 정원 · 파라솔 테라스',
-      desc:'대표실 바로 위 옥상 정원이에요. 일하다 답답할 때 달님이랑 햇살 쬐며 산책하는 힐링 공간!',
+      desc:'대표실 바로 위 7층 옥상 정원이에요. 일하다 답답할 때 달님이랑 햇살 쬐며 산책하는 힐링 공간!',
       tint:'#E8F7E8',
       liveWho:'달님 실장', liveTask:'옥상 잔디밭 산책 & 햇살 충전 중',
       chars:[
@@ -373,10 +373,10 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'5f', floor:'5F', name:'대표실·비서실', room:'ceo', img:'room_5f.png',
-      eyebrow:'MORE EUN · AI OFFICE',
+      id:'6f', floor:'6F', name:'대표실·비서실', room:'ceo', img:'room_5f.png',
+      eyebrow:'6F MORE EUN · CEO OFFICE',
       sub:'3명 재실 · 최은정 대표 · 달님 실장 · 비서 테나',
-      desc:'결정과 총괄이 이뤄지는 최고층이에요. 달님 실장님이 소파를 지키고, 피클 테나가 모든 팀을 조율해요.',
+      desc:'결정과 총괄이 이뤄지는 대표실이에요. 달님 실장님이 소파를 지키고, 피클 테나가 모든 팀을 조율해요.',
       tint:'#EFE3FF',
       liveWho:'테나 (피클)', liveTask:'참새마트·초안함 5편 발행 지원 및 저녁 대기',
       chars:[
@@ -386,8 +386,20 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
+      id:'5f', floor:'5F', name:'대표 휴게실', room:'private_lounge', img:'room_4f.png',
+      eyebrow:'5F PRIVATE LOUNGE',
+      sub:'대표님·달님 전용 · 빈백 · 딸기 케이크',
+      desc:'대표실 바로 아래층, 달님이랑 은정 님만 쓰는 프라이빗 휴게실이에요. 눈치 보지 않고 푹 쉬는 공간!',
+      tint:'#FFF2DF',
+      liveWho:'대표님 휴식', liveTask:'딸기 케이크 & 달님이 낮잠 충전 공간',
+      chars:[
+        {id:'eunjung2', name:'• 대표님 티타임', x:29, y:36, say:'오늘도 열심히 살았다! 딸기 케이크 한 입 타임 🍓'},
+        {id:'dalnim2', name:'• 달님 낮잠', x:62, y:67, say:'쿨쿨… 쿠션이 제일 포근해 💤'}
+      ]
+    },
+    {
       id:'4f', floor:'4F', name:'콘텐츠·AI팀', room:'content', img:'room_3f.png',
-      eyebrow:'CONTENT & AI STUDIO',
+      eyebrow:'4F CONTENT & AI STUDIO',
       sub:'뮤즈(M) · 클로드(C) · 스레드 카피',
       desc:'모어은 릴스 대본·계산기는 뮤즈, 소녀은정·PC 자동화는 클로드, 블로그 초안함은 테나가 협업하는 스튜디오예요.',
       tint:'#FFE4F0',
@@ -400,7 +412,7 @@ h1,h2,h3,p{margin:0}
     },
     {
       id:'3f', floor:'3F', name:'체험단·이벤트', room:'event', img:'room_2f.png',
-      eyebrow:'EVENT & TRIAL LAB',
+      eyebrow:'3F EVENT & TRIAL LAB',
       sub:'이벤트 헌터 · 체험단 매니저',
       desc:'매일 오전 11시 고당첨 설문·이벤트를 대리 응모하고, 카카오 선물하기와 방문 체험단 일정을 챙겨요.',
       tint:'#E6F7F1',
@@ -412,7 +424,7 @@ h1,h2,h3,p{margin:0}
     },
     {
       id:'2f', floor:'2F', name:'재무·살림팀', room:'finance', img:'room_1f.png',
-      eyebrow:'FINANCE & HOME',
+      eyebrow:'2F FINANCE & HOME',
       sub:'청약 매니저 · 카드·QM6 매니저',
       desc:'대전도안 10단지 국민임대(12/23 발표), BC 히든카드 23만 원 청구할인, QM6 일정을 관리해요.',
       tint:'#E8EEFF',
@@ -423,15 +435,15 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'1f', floor:'1F', name:'라운지 로비', room:'lounge', img:'room_4f.png',
-      eyebrow:'1F LOUNGE LOBBY',
-      sub:'달님 쿠션 · 딸기 케이크 · 카페 로비',
-      desc:'사옥 1층 로비 겸 휴게 라운지예요. 손님도 맞고, 달달한 딸기 케이크로 당 충전도 하는 공간!',
-      tint:'#FFF2DF',
-      liveWho:'1F 라운지', liveTask:'딸기 케이크 & 티타임 대기 중',
+      id:'1f', floor:'1F', name:'라운지 로비', room:'lobby', img:'room_lobby.png',
+      eyebrow:'1F GUEST & STAFF LOBBY',
+      sub:'안내 데스크 · 손님 맞이 · 공용 카페',
+      desc:'협업 손님을 맞이하고 AI 직원들도 자유롭게 커피 한 잔 하며 소통하는 1층 공용 라운지 로비예요.',
+      tint:'#FCEFE4',
+      liveWho:'리셉션 매니저', liveTask:'외부 AI 초대 및 협업 손님 맞이 중',
       chars:[
-        {id:'eunjung2', name:'• 대표님 티타임', x:29, y:36, say:'오늘도 열심히 살았다! 딸기 케이크 한 입 타임 🍓'},
-        {id:'dalnim2', name:'• 달님 낮잠', x:62, y:67, say:'쿨쿨… 쿠션이 제일 포근해 💤'}
+        {id:'host', name:'• 리셉션 안내', x:26, y:38, say:'어서 오세요! 모어은 스튜디오 1층 로비입니다 😊'},
+        {id:'cafe', name:'• 공용 카페바', x:76, y:38, say:'직원들도 손님들도 편하게 쉬다 가세요 ☕'}
       ]
     }
   ];
@@ -446,7 +458,7 @@ h1,h2,h3,p{margin:0}
     stats: {working:3, total:3, today_tasks:12, my_turn:3, memo_count:0}
   };
 
-  var curFloor = '5f';
+  var curFloor = '6f';
   var showTags = false;
   var activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
 
@@ -684,7 +696,7 @@ h1,h2,h3,p{margin:0}
   function renderHeaderAndRoster(){
     var agents = LIVE.agents || [];
     var kpi = document.getElementById('kpiOrg');
-    if(kpi) kpi.textContent = '6개 층 · AI ' + agents.length + '명';
+    if(kpi) kpi.textContent = '7개 층 · AI ' + agents.length + '명';
     var mc = document.getElementById('memoCnt');
     if(mc) mc.textContent = (LIVE.memos || []).length;
     var clk = document.getElementById('syncClock');
