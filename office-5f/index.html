@@ -370,20 +370,20 @@ h1,h2,h3,p{margin:0}
       tint:'#E8F7E8',
       liveWho:'달님 실장', liveTask:'옥상 잔디밭 산책 & 햇살 충전 중',
       chars:[
-        {id:'eunjung_r', name:'• 최은정 대표', x:42, y:38, say:'잠깐 바람 쐬러 나왔어요! 옥상 정원 최고 🌿'},
+        {id:'eunjung_r', name:'• 모어은 대표', x:42, y:38, say:'잠깐 바람 쐬러 나왔어요! 옥상 정원 최고 🌿'},
         {id:'dalnim_r', name:'• 달님 실장', x:56, y:62, say:'왈!! 잔디밭 산책 제일 좋아 🐾'}
       ]
     },
     {
       id:'6f', floor:'6F', name:'대표실·비서실', room:'ceo', img:'room_5f.png?v=13',
       eyebrow:'6F MORE EUN · CEO OFFICE',
-      sub:'3명 재실 · 최은정 대표 · 달님 실장 · 비서 테나',
+      sub:'3명 재실 · 모어은 대표 · 달님 실장 · 비서 테나',
       desc:'결정과 총괄이 이뤄지는 대표실이에요. 달님 실장님이 소파를 지키고, 피클 테나가 모든 팀을 조율해요.',
       tint:'#EFE3FF',
       liveWho:'테나 (피클)', liveTask:'참새마트·초안함 5편 발행 지원 및 저녁 대기',
       chars:[
-        {id:'eunjung', name:'• 최은정 대표', x:33, y:26, say:'완벽보다 완주! 오늘 하나만 딱 끝내자 🌸'},
-        {id:'tena', name:'• 테나 (피클)', x:53, y:44, say:'은정 님! 오늘 이벤트 6건이랑 오피스 연동까지 완료했어요 🙌'},
+        {id:'eunjung', name:'• 모어은 대표', x:33, y:26, say:'완벽보다 완주! 오늘 하나만 딱 끝내자 🌸'},
+        {id:'tena', name:'• 테나 (피클)', x:53, y:44, say:'모어은 님! 오늘 이벤트 6건이랑 오피스 연동까지 완료했어요 🙌'},
         {id:'dalnim', name:'• 달님 실장', x:73, y:66, say:'왈! (대표실 소파 사수 중 🐾)'}
       ]
     },
@@ -391,7 +391,7 @@ h1,h2,h3,p{margin:0}
       id:'5f', floor:'5F', name:'대표 휴게실', room:'private_lounge', img:'room_4f.png?v=13',
       eyebrow:'5F PRIVATE LOUNGE',
       sub:'대표님·달님 전용 · 빈백 · 딸기 케이크',
-      desc:'대표실 바로 아래층, 달님이랑 은정 님만 쓰는 프라이빗 휴게실이에요. 눈치 보지 않고 푹 쉬는 공간!',
+      desc:'대표실 바로 아래층, 달님이랑 모어은 님만 쓰는 프라이빗 휴게실이에요. 눈치 보지 않고 푹 쉬는 공간!',
       tint:'#FFF2DF',
       liveWho:'대표님 휴식', liveTask:'딸기 케이크 & 달님이 낮잠 충전 공간',
       chars:[
@@ -463,7 +463,7 @@ h1,h2,h3,p{margin:0}
 
   var curFloor = '6f';
   var showTags = false;
-  var activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+  var activeWho = {who:'eunjung', who_name:'모어은 대표', who_pin:'은'};
 
   function miniIsoSVG(tint){
     return '<svg class="fl-mini" viewBox="0 0 90 48" aria-hidden="true">' +
@@ -723,7 +723,7 @@ h1,h2,h3,p{margin:0}
   function renderWhoButtons(){
     var row = document.getElementById('chatWhoRow');
     if(!row) return;
-    var speakers = [{who:'eunjung', who_name:'최은정 대표', who_pin:'은', label:'대표(나)'}];
+    var speakers = [{who:'eunjung', who_name:'모어은 대표', who_pin:'은', label:'대표(나)'}];
     (LIVE.agents || []).forEach(function(a){
       speakers.push({who:a.id, who_name:a.name, who_pin:a.pin, label:a.tag || a.name});
     });
@@ -814,7 +814,7 @@ h1,h2,h3,p{margin:0}
     if(pw){
       var wid = pw.getAttribute('data-pick-who');
       if(wid === 'eunjung'){
-        activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+        activeWho = {who:'eunjung', who_name:'모어은 대표', who_pin:'은'};
       } else {
         var found = (LIVE.agents || []).filter(function(a){ return a.id === wid; })[0];
         if(found) activeWho = {who:found.id, who_name:found.name, who_pin:found.pin};

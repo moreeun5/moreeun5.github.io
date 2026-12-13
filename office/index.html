@@ -544,10 +544,10 @@ body.lock{overflow:hidden}
         <h1>모어은 스튜디오</h1>
       </div>
     </div>
-    <p class="hero-sub">은정 님의 1인 AI 오피스 · 피클·뮤즈·클로드가 함께 일하고 있어요</p>
+    <p class="hero-sub">모어은의 1인 AI 오피스 · 피클·뮤즈·클로드가 함께 일하고 있어요</p>
     <div class="live">
       <span class="pulse" aria-hidden="true"></span>
-근무 중 <b id="workingCount">11</b>명 · 대표 최은정 + 실장 달님 🐶
+근무 중 <b id="workingCount">11</b>명 · 대표 모어은 + 실장 달님 🐶
     </div>
   </header>
 
@@ -956,7 +956,7 @@ body.lock{overflow:hidden}
         <div class="dlist">
           <button class="dcard" data-room="ceo">
             <span class="de">👑</span>
-            <span class="dm"><b>대표실</b><span class="note">대표 최은정 · 실장 최달님 · 비서 테나(피클)</span></span>
+            <span class="dm"><b>대표실</b><span class="note">대표 모어은 · 실장 달님 · 비서 테나(피클)</span></span>
             <span class="ar">›</span>
           </button>
           <button class="dcard" data-room="content">
@@ -1025,7 +1025,7 @@ body.lock{overflow:hidden}
 
   var ROOMS = {
     ceo:{
-      id:'ceo', name:'대표실', emoji:'👑', tag:'대표 최은정 · 실장 최달님 · 비서 테나',
+      id:'ceo', name:'대표실', emoji:'👑', tag:'대표 모어은 · 실장 달님 · 비서 테나',
       note:'대표실은 결정만 하는 곳이에요. 나머지는 부서원들이 알아서 해요.',
       todos:[
         {id:'ceo1', t:'오늘의 대표 한마디 정하기'},
@@ -1074,7 +1074,7 @@ body.lock{overflow:hidden}
 
   var STAFF = {
     eunjung:{
-      ord:0, name:'최은정', role:'대표', tag:'은정', room:'ceo', x:54.5, y:26.59, pic:true,
+      ord:0, name:'모어은', role:'대표', tag:'은정', room:'ceo', x:54.5, y:26.59, pic:true,
       skin:'#FBE3D6', hair:'#4B3A5C', top:'#F3A9C6', style:'long',
       task:'5편 고향사랑기부제 수정본 작업 중',
       lines:{
@@ -1084,7 +1084,7 @@ body.lock{overflow:hidden}
       }
     },
     dalnim:{
-      ord:1, name:'달님', role:'실장 최달님', tag:'달님', room:'ceo', x:21.75, y:28.09, dog:true,
+      ord:1, name:'달님', role:'실장 달님', tag:'달님', room:'ceo', x:21.75, y:28.09, dog:true,
       task:'문블리 · 대표님 옆 쿠션 지키는 중',
       lines:{
         focus:['왈! (경비 순찰 중 🐾)','왈왈! (대표님 옆자리 사수 중)'],
@@ -1097,9 +1097,9 @@ body.lock{overflow:hidden}
       skin:'#FCE7DC', hair:'#B49BEE', top:'#E6DCFF', style:'bun', pin:'ㅊ',
       task:'블로그 초안함·이벤트 6건·참새마트 정리',
       lines:{
-        focus:['은정 님, 오늘 이벤트 6건 대리 제출 끝냈어요.','참새마트 추천인 글이랑 대가성 문구까지 정리 완료!','초안함 1~5순위 발행만 남았습니다 🙌'],
+        focus:['모어은 님, 오늘 이벤트 6건 대리 제출 끝냈어요.','참새마트 추천인 글이랑 대가성 문구까지 정리 완료!','초안함 1~5순위 발행만 남았습니다 🙌'],
         done:['보고 끝! 다음 지시 기다릴게요 ㅊ','오늘 할 일 깔끔하게 마쳤어요.'],
-        rest:['잠깐 충전 중이에요. 은정 님은 딸기주스 드세요 🍓']
+        rest:['잠깐 충전 중이에요. 모어은 님은 딸기주스 드세요 🍓']
       }
     },
     muse:{
@@ -1218,7 +1218,7 @@ body.lock{overflow:hidden}
 
   var SEEDS = [
     {who:'threads', hh:8, mm:41, text:'화요일 08번 스레드(#재테크) 게시 완료 ✅ 4시간 만에 조회수 159 나왔어요!'},
-    {who:'tena', hh:9, mm:5, text:'은정 님, 오늘 오피스 오픈했어요 🌸 연말정산 4주차는 완료됐고 이제 5편 고향사랑기부제예요.'},
+    {who:'tena', hh:9, mm:5, text:'모어은 님, 오늘 오피스 오픈했어요 🌸 연말정산 4주차는 완료됐고 이제 5편 고향사랑기부제예요.'},
     {who:'dalnim', hh:9, mm:6, text:'왈! (쿠션 위에서 출근 도장 🐾)'},
     {who:'reels', hh:9, mm:25, text:'5편 고향사랑기부제, 15만 원 혜택 영수증 스티커 반영하고 효과음·제목 크기 수정 중이에요 🎬'},
     {who:'blog', hh:10, mm:30, text:'인핸즈 거절 답장 초안이랑 나만의 AI 비서 세팅 가이드 정리해 뒀어요 ✍️'},
@@ -1605,12 +1605,12 @@ body.lock{overflow:hidden}
     chatBody.scrollTop = chatBody.scrollHeight;
   }
 
-  var activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+  var activeWho = {who:'eunjung', who_name:'모어은 대표', who_pin:'은'};
 
   function renderWhoButtons(){
     var row = document.getElementById('chatWhoRow');
     if(!row) return;
-    var speakers = [{who:'eunjung', who_name:'최은정 대표', who_pin:'은', label:'대표(나)'}];
+    var speakers = [{who:'eunjung', who_name:'모어은 대표', who_pin:'은', label:'대표(나)'}];
     (LIVE.agents || []).forEach(function(a){
       speakers.push({who:a.id, who_name:a.name, who_pin:a.pin, label:a.tag || a.name});
     });
@@ -1697,7 +1697,7 @@ body.lock{overflow:hidden}
     if(pickWho){
       var wid = pickWho.getAttribute('data-pick-who');
       if(wid === 'eunjung'){
-        activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+        activeWho = {who:'eunjung', who_name:'모어은 대표', who_pin:'은'};
       } else {
         var found = (LIVE.agents || []).filter(function(a){ return a.id === wid; })[0];
         if(found) activeWho = {who:found.id, who_name:found.name, who_pin:found.pin};
