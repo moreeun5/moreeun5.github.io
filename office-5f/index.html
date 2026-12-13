@@ -274,6 +274,16 @@ h1,h2,h3,p{margin:0}
   background:var(--card2);color:var(--ink);font-size:12.5px;font-family:inherit;
 }
 .inv-sub{border:none;border-radius:12px;padding:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:800}
+
+.iso-box.hide-tags .iso-chars{display:none}
+.iso-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.iso-tbtn{border:1px solid var(--line2);background:var(--card2);color:var(--ink2);border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:700}
+.iso-tbtn.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.char-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.char-pill{border:1px solid var(--line2);background:var(--card2);color:var(--deep);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+.zoom-modal{position:fixed;inset:0;background:rgba(15,10,24,.92);z-index:60;display:grid;place-items:center;padding:16px}
+.zoom-modal img{max-width:100%;max-height:86dvh;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.zoom-close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:18px;font-weight:800}
 </style>
 </head>
 <body>
@@ -437,6 +447,7 @@ h1,h2,h3,p{margin:0}
   };
 
   var curFloor = '5f';
+  var showTags = false;
   var activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
 
   function miniIsoSVG(tint){
@@ -619,7 +630,11 @@ h1,h2,h3,p{margin:0}
       '<div class="st-head"><h2>' + f.floor + ' ' + esc(f.name) + '</h2><span class="st-pill">● 가동 중</span></div>' +
       '<span class="st-sub">' + esc(f.sub) + '</span>' +
       '<div class="st-desc">' + esc(f.desc) + '</div>' +
-      '<div class="iso-box"><img class="iso-img" src="' + f.img + '" alt="' + esc(f.name) + '"><div class="iso-chars">' + charsHtml + '</div></div>' +
+      '<div class="iso-box' + (showTags ? '' : ' hide-tags') + '"><img class="iso-img" id="isoRoomImg" src="' + f.img + '" alt="' + esc(f.name) + '" style="cursor:zoom-in"><div class="iso-chars">' + charsHtml + '</div></div>' +
+      '<div class="iso-tools"><span style="font-size:10.5px;color:var(--ink3)">그림 터치 시 크게 보기</span><button type="button" class="iso-tbtn' + (showTags ? ' on' : '') + '" id="toggleTagsBtn">🏷️ 이름표 ' + (showTags ? '끄기' : '켜기') + '</button></div>' +
+      '<div class="char-pills">' + chars.map(function(c, idx){
+        return '<button type="button" class="char-pill" data-say-idx="' + idx + '">' + esc(c.name.replace('• ','')) + '</button>';
+      }).join('') + '</div>' +
       '<div class="iso-bubble" id="isoBubble"></div>';
 
     var fc = document.getElementById('floorCards');
@@ -637,6 +652,20 @@ h1,h2,h3,p{margin:0}
         '<p class="real-note">피클·뮤즈·클로드가 실제 Firebase DB와 실시간 동기화 중이에요</p>';
     }
 
+    var tgBtn = document.getElementById('toggleTagsBtn');
+    if(tgBtn){
+      tgBtn.addEventListener('click', function(){
+        showTags = !showTags;
+        renderStage();
+      });
+    }
+    var rImg = document.getElementById('isoRoomImg');
+    if(rImg){
+      rImg.addEventListener('click', function(){
+        document.getElementById('zoomImg').src = f.img;
+        document.getElementById('zoomModal').hidden = false;
+      });
+    }
     // Wire character tap bubble
     var chEls = stage.querySelectorAll('[data-say-idx]');
     for(var i=0;i<chEls.length;i++){
@@ -857,6 +886,8 @@ h1,h2,h3,p{margin:0}
 
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   document.getElementById('backdrop').addEventListener('click', closeSheet);
+  document.getElementById('zoomClose').addEventListener('click', function(){ document.getElementById('zoomModal').hidden = true; });
+  document.getElementById('zoomModal').addEventListener('click', function(e){ if(e.target.id==='zoomModal') document.getElementById('zoomModal').hidden = true; });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshBackend(); });
 
   renderNav();
@@ -866,5 +897,6 @@ h1,h2,h3,p{margin:0}
   refreshBackend();
 })();
 </script>
+<div class="zoom-modal" id="zoomModal" hidden><button type="button" class="zoom-close" id="zoomClose">✕</button><img id="zoomImg" src="" alt=""></div>
 </body>
 </html>
