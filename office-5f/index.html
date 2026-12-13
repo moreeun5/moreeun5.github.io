@@ -366,7 +366,7 @@ h1,h2,h3,p{margin:0}
       id:'7f', floor:'7F', name:'옥상 정원', room:'rooftop', img:'room_6f.png?v=13',
       eyebrow:'7F ROOFTOP · DALNIM GARDEN',
       sub:'달님이 산책 정원 · 파라솔 테라스',
-      desc:'대표실 바로 위 7층 옥상 정원이에요. 일하다 답답할 때 달님이랑 햇살 쬐며 산책하는 힐링 공간!',
+      desc:'6층 대표 휴게실 바로 위 7층 옥상 정원이에요. 일하다 답답할 때 달님이랑 햇살 쬐며 산책하는 힐링 공간!',
       tint:'#E8F7E8',
       liveWho:'달님 실장', liveTask:'옥상 잔디밭 산책 & 햇살 충전 중',
       chars:[
@@ -375,8 +375,20 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'6f', floor:'6F', name:'대표실·비서실', room:'ceo', img:'room_5f.png?v=13',
-      eyebrow:'6F MORE EUN · CEO OFFICE',
+      id:'6f', floor:'6F', name:'대표 휴게실', room:'private_lounge', img:'room_4f.png?v=13',
+      eyebrow:'6F PRIVATE LOUNGE',
+      sub:'대표님·달님 전용 · 빈백 · 딸기 케이크',
+      desc:'5층 대표실 바로 위층, 달님이랑 모어은 대표님만 올라오는 프라이빗 휴게실이에요. 눈치 보지 않고 푹 쉬는 공간!',
+      tint:'#FFF2DF',
+      liveWho:'대표님 휴식', liveTask:'딸기 케이크 & 달님이 낮잠 충전 공간',
+      chars:[
+        {id:'eunjung2', name:'• 대표님 티타임', x:29, y:36, say:'오늘도 열심히 살았다! 딸기 케이크 한 입 타임 🍓'},
+        {id:'dalnim2', name:'• 달님 낮잠', x:62, y:67, say:'쿨쿨… 쿠션이 제일 포근해 💤'}
+      ]
+    },
+    {
+      id:'5f', floor:'5F', name:'대표실·비서실', room:'ceo', img:'room_5f.png?v=13',
+      eyebrow:'5F MORE EUN · CEO OFFICE',
       sub:'3명 재실 · 모어은 대표 · 달님 실장 · 비서 테나',
       desc:'결정과 총괄이 이뤄지는 대표실이에요. 달님 실장님이 소파를 지키고, 피클 테나가 모든 팀을 조율해요.',
       tint:'#EFE3FF',
@@ -385,18 +397,6 @@ h1,h2,h3,p{margin:0}
         {id:'eunjung', name:'• 모어은 대표', x:33, y:26, say:'완벽보다 완주! 오늘 하나만 딱 끝내자 🌸'},
         {id:'tena', name:'• 테나 (피클)', x:53, y:44, say:'모어은 님! 오늘 이벤트 6건이랑 오피스 연동까지 완료했어요 🙌'},
         {id:'dalnim', name:'• 달님 실장', x:73, y:66, say:'왈! (대표실 소파 사수 중 🐾)'}
-      ]
-    },
-    {
-      id:'5f', floor:'5F', name:'대표 휴게실', room:'private_lounge', img:'room_4f.png?v=13',
-      eyebrow:'5F PRIVATE LOUNGE',
-      sub:'대표님·달님 전용 · 빈백 · 딸기 케이크',
-      desc:'대표실 바로 아래층, 달님이랑 모어은 님만 쓰는 프라이빗 휴게실이에요. 눈치 보지 않고 푹 쉬는 공간!',
-      tint:'#FFF2DF',
-      liveWho:'대표님 휴식', liveTask:'딸기 케이크 & 달님이 낮잠 충전 공간',
-      chars:[
-        {id:'eunjung2', name:'• 대표님 티타임', x:29, y:36, say:'오늘도 열심히 살았다! 딸기 케이크 한 입 타임 🍓'},
-        {id:'dalnim2', name:'• 달님 낮잠', x:62, y:67, say:'쿨쿨… 쿠션이 제일 포근해 💤'}
       ]
     },
     {
@@ -461,7 +461,7 @@ h1,h2,h3,p{margin:0}
     stats: {working:3, total:3, today_tasks:12, my_turn:3, memo_count:0}
   };
 
-  var curFloor = '6f';
+  var curFloor = '5f';
   var showTags = false;
   var activeWho = {who:'eunjung', who_name:'모어은 대표', who_pin:'은'};
 
@@ -877,6 +877,7 @@ h1,h2,h3,p{margin:0}
           '<option value="ceo">5F 대표실·비서실</option>' +
           '<option value="event">3F 체험단·이벤트</option>' +
           '<option value="finance">2F 재무·살림팀</option>' +
+          '<option value="lobby">1F 라운지 로비</option>' +
         '</select>' +
         '<button type="submit" class="inv-sub">사무실에 초대하기</button>' +
       '</form>'
