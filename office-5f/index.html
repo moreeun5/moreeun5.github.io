@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191322" media="(prefers-color-scheme: dark)">
+<title>모어은 스튜디오 오피스</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#FFF9FC; --card:#FFFFFF; --card2:#FDF8FF; --soft:#FBF6FF;
+  --ink:#3B2B4B; --ink2:#6E5C82; --ink3:#9B8BAD;
+  --line:#EFE4F8; --line2:#E4D5F2;
+  --pink:#E86FA4; --pinkSoft:#FFEDF5; --pinkDeep:#D63372;
+  --lav:#8B5CF6; --lavSoft:#F3EDFF; --deep:#4A2E62;
+  --butter:#FFF4D6; --butterInk:#7A5A12;
+  --ok:#2EBF91; --okSoft:#E5F8F1;
+  --darkCard:#231D2D; --darkCard2:#2E263B; --darkInk:#F8F4FF; --darkSub:#BFB3D1;
+  --shadow:0 10px 28px rgba(105,70,145,.10), 0 1px 4px rgba(105,70,145,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16111E; --card:#221A2E; --card2:#292038; --soft:#1C1526;
+    --ink:#F4ECFC; --ink2:#C6B7D9; --ink3:#9787AB;
+    --line:#342846; --line2:#433359;
+    --pink:#F184B3; --pinkSoft:#3B2132; --pinkDeep:#FF9CC5;
+    --lav:#B297F8; --lavSoft:#302348; --deep:#EADCF9;
+    --butter:#3A311D; --butterInk:#FCE49C;
+    --ok:#55D6AE; --okSoft:#1D3831;
+    --darkCard:#181321; --darkCard2:#231B30; --darkInk:#F8F4FF; --darkSub:#B8AACB;
+    --shadow:0 12px 30px rgba(0,0,0,.42);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;overflow-x:hidden;color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.45;letter-spacing:-.01em;
+  background:
+    radial-gradient(90% 48% at 100% 0%, #FFE6F2 0%, rgba(255,230,242,0) 60%),
+    radial-gradient(85% 45% at 0% 5%, #EAE0FF 0%, rgba(234,224,255,0) 58%),
+    linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){
+  body{
+    background:
+      radial-gradient(90% 48% at 100% 0%, #321F39 0%, rgba(50,31,57,0) 60%),
+      radial-gradient(85% 45% at 0% 5%, #271E40 0%, rgba(39,30,64,0) 58%),
+      linear-gradient(180deg,#16111E 0%,#1B1425 100%);
+  }
+}
+.wrap{
+  max-width:620px;margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+
+/* Top Banner */
+.topbar{
+  background:linear-gradient(135deg,#2E223D 0%,#443059 55%,#523354 100%);
+  color:#FFF9FC;border-radius:20px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:var(--shadow);
+}
+.tb-left{display:flex;align-items:center;gap:9px;min-width:0}
+.tb-logo{
+  width:34px;height:34px;border-radius:11px;flex:0 0 34px;
+  display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(145deg,#FFD6E8,#DFCFFF);
+}
+.tb-title{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tb-live{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  background:rgba(46,191,145,.2);color:#8AF0CE;font-size:10.5px;font-weight:800;
+}
+.tb-live i{width:6px;height:6px;border-radius:50%;background:#55E6B8;display:inline-block}
+.tb-time{font-size:10px;color:#DDD0EE;font-weight:600;white-space:nowrap}
+
+/* 3 KPI boxes */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:9px 10px;box-shadow:0 2px 8px rgba(90,60,120,.04);min-width:0;
+}
+.kpi span{display:block;font-size:10px;color:var(--ink3);font-weight:700}
+.kpi b{display:block;font-size:12px;color:var(--deep);font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Action Strip */
+.act-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;flex-wrap:wrap}
+.act-tabs{display:flex;gap:5px}
+.act-tab{
+  border:1px solid var(--line2);background:var(--card);color:var(--ink2);
+  padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:800;
+}
+.act-tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.act-btns{display:flex;gap:5px}
+.act-btn{
+  border:none;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:var(--pinkSoft);color:var(--pinkDeep);
+}
+.act-btn.lav{background:var(--lavSoft);color:var(--deep)}
+
+/* 2-Column Building Layout */
+.bldg{
+  display:grid;grid-template-columns:96px 1fr;gap:9px;margin-top:11px;align-items:start;
+}
+@media (min-width:500px){ .bldg{grid-template-columns:122px 1fr;gap:12px} }
+
+/* Left Floor Sidebar */
+.fl-nav{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:8px 6px;box-shadow:var(--shadow);display:grid;gap:6px;
+}
+.fl-nav-title{font-size:10.5px;font-weight:800;color:var(--ink2);text-align:center;padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.fl-btn{
+  border:1.5px solid var(--line);background:var(--card2);border-radius:13px;
+  padding:7px 6px;text-align:left;transition:transform .12s,border-color .15s,background .15s;
+}
+.fl-btn:active{transform:scale(.97)}
+.fl-btn.on{
+  border-color:var(--pink);background:linear-gradient(160deg,var(--pinkSoft),var(--lavSoft));
+  box-shadow:0 4px 12px rgba(214,51,114,.14);
+}
+.fl-btn .fnum{font-size:11px;font-weight:900;color:var(--pinkDeep);display:flex;align-items:center;justify-content:space-between}
+.fl-btn .fname{font-size:10.5px;font-weight:800;color:var(--deep);margin-top:1px;line-height:1.25}
+.fl-mini{width:100%;height:42px;margin-top:4px;display:block}
+
+/* Right Main Stage */
+.stage{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:13px;box-shadow:var(--shadow);min-width:0;
+}
+.st-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;flex-wrap:wrap}
+.st-head h2{font-size:17px;font-weight:900;color:var(--deep);letter-spacing:-.03em}
+.st-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  background:var(--okSoft);color:var(--ok);font-size:10.5px;font-weight:800;
+}
+.st-sub{
+  display:inline-block;margin-top:6px;padding:4px 9px;border-radius:999px;
+  background:var(--butter);color:var(--butterInk);font-size:10.5px;font-weight:800;
+}
+.st-desc{
+  margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--card2);
+  border:1px solid var(--line);font-size:11.5px;color:var(--ink2);line-height:1.45;
+}
+
+/* Isometric Room Box */
+.iso-box{
+  position:relative;margin-top:10px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#FAF4E8 0%,#F5EBD8 100%);
+  border:1px solid var(--line);padding:6px;
+}
+@media (prefers-color-scheme: dark){
+  .iso-box{background:linear-gradient(180deg,#251E30 0%,#1E1728 100%)}
+}
+.iso-svg{width:100%;height:auto;display:block}
+.iso-chars{position:absolute;inset:0;pointer-events:none}
+.iso-ch{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer;
+}
+.iso-tag{
+  background:rgba(255,255,255,.94);color:#3B2B4B;border:1px solid rgba(139,92,246,.22);
+  border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(0,0,0,.12);margin-bottom:2px;
+}
+.iso-av{width:40px;height:40px;display:grid;place-items:center}
+.iso-av img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.iso-av svg{width:38px;height:40px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.16))}
+.iso-bubble{
+  margin-top:6px;padding:7px 10px;border-radius:11px;background:var(--pinkSoft);
+  color:var(--deep);font-size:11.5px;font-weight:700;display:none;
+}
+.iso-bubble.show{display:block}
+
+/* DONE & LIVE Dark Cards */
+.dcard{
+  margin-top:10px;border-radius:16px;padding:12px;
+  background:var(--darkCard);color:var(--darkInk);
+}
+.dcard-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dcard-head span{font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.dcard-head b{font-size:10.5px;color:var(--darkSub);font-weight:700}
+.dot-ok{width:7px;height:7px;border-radius:50%;background:#67B8FF;display:inline-block}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#FF6B8A;display:inline-block}
+.done-list{display:grid;gap:7px}
+.done-row{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:8px;
+  padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.done-row:last-child{padding-bottom:0;border-bottom:none}
+.done-who{
+  background:var(--darkCard2);color:#F7D7EA;border-radius:8px;padding:3px 7px;
+  font-size:10px;font-weight:800;white-space:nowrap;
+}
+.done-txt{font-size:11.5px;color:var(--darkInk);line-height:1.4;word-break:keep-all}
+.done-tm{font-size:10px;color:var(--darkSub);white-space:nowrap;padding-top:2px}
+.live-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
+.live-bar i{display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,#FF84B7,#B297F8)}
+.real-note{margin-top:7px;text-align:center;font-size:10px;color:var(--ink3);font-weight:600}
+
+/* Chat / Collab View */
+.chat-panel{
+  margin-top:11px;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.cp-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cp-head b{font-size:14px;color:var(--deep)}
+.cp-head span{font-size:11px;color:var(--ink2)}
+.cp-body{padding:12px 14px;max-height:380px;overflow-y:auto;display:grid;gap:9px;background:var(--card2)}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.mine{flex-direction:row-reverse}
+.msg-av{
+  width:30px;height:30px;border-radius:50%;flex:0 0 30px;display:grid;place-items:center;
+  background:var(--lavSoft);color:var(--deep);font-size:12px;font-weight:900;
+}
+.msg-b{max-width:82%}
+.msg-w{font-size:10.5px;font-weight:800;color:var(--ink2);margin-bottom:2px}
+.msg-c{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:8px 11px;font-size:12px;line-height:1.45;color:var(--ink);word-break:break-word;
+}
+.msg.mine .msg-c{background:var(--pinkSoft);border-color:var(--pinkSoft);color:var(--deep)}
+.msg-t{font-size:9.5px;color:var(--ink3);margin-top:2px;display:block}
+.who-row{display:flex;flex-wrap:wrap;gap:5px;padding:9px 12px 0;background:var(--card)}
+.who-btn{
+  border:1px solid var(--line2);background:var(--card2);color:var(--ink2);
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;
+}
+.who-btn.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cp-form{display:flex;gap:6px;padding:9px 12px 12px;background:var(--card)}
+.cp-form input{
+  flex:1;min-width:0;border:1px solid var(--line2);border-radius:12px;padding:9px 11px;
+  background:var(--card2);color:var(--ink);font-size:12.5px;font-family:inherit;
+}
+.cp-form button{
+  border:none;border-radius:12px;padding:0 14px;background:var(--pink);color:#fff;
+  font-size:12px;font-weight:800;
+}
+
+/* AI Roster Strip */
+.roster{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ai-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;background:var(--card);color:var(--deep);border:1px solid var(--line2);
+}
+.ai-chip i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.ai-chip.done i{background:var(--pink)}
+.ai-chip.rest i{background:var(--ink3)}
+
+/* Bottom Sheet */
+.backdrop{position:fixed;inset:0;background:rgba(20,14,30,.46);z-index:40}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;max-width:540px;margin:0 auto;z-index:41;
+  background:var(--card);border-radius:24px 24px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 32px rgba(0,0,0,.22);
+}
+.sh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh-head h3{font-size:16px;font-weight:900;color:var(--deep)}
+.sh-x{border:none;background:var(--card2);color:var(--ink);width:28px;height:28px;border-radius:50%;font-weight:800}
+.inv-form{display:grid;gap:8px}
+.inv-form input,.inv-form select{
+  width:100%;padding:9px 11px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);font-size:12.5px;font-family:inherit;
+}
+.inv-sub{border:none;border-radius:12px;padding:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="tb-logo" aria-hidden="true">🌸</div>
+      <div class="tb-title">모어은 AI 오피스</div>
+    </div>
+    <div class="tb-right">
+      <span class="tb-live"><i></i>5층 풀가동</span>
+      <span class="tb-time" id="syncClock">기준 12.13</span>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="오피스 요약">
+    <div class="kpi"><span>가동 조직</span><b id="kpiOrg">5개 층 · AI 3명</b></div>
+    <div class="kpi"><span>핵심 트랙</span><b>블로그·릴스·짠테크</b></div>
+    <div class="kpi"><span>자동화 루틴</span><b>05:55 · 08:00 · 11:00</b></div>
+  </section>
+
+  <div class="act-strip">
+    <div class="act-tabs">
+      <button type="button" class="act-tab on" data-view="building">🏢 5층 오피스</button>
+      <button type="button" class="act-tab" data-view="chat">💬 협업 메모 (<span id="memoCnt">3</span>)</button>
+    </div>
+    <div class="act-btns">
+      <button type="button" class="act-btn lav" id="openApiGuideBtn">🔗 AI 연동</button>
+      <button type="button" class="act-btn" id="openInviteBtn">+ 새 AI 초대</button>
+    </div>
+  </div>
+
+  <!-- 5층 빌딩 뷰 -->
+  <section id="viewBuilding">
+    <div class="bldg">
+      <aside class="fl-nav" id="floorNav" aria-label="층별 안내"></aside>
+
+      <main class="stage" id="floorStage"></main>
+    </div>
+    <div class="roster" id="aiRoster"></div>
+  </section>
+
+  <!-- 협업 메모 뷰 -->
+  <section id="viewChat" hidden>
+    <div class="chat-panel">
+      <div class="cp-head">
+        <b>🤝 실시간 AI 협업 보드</b>
+        <span>Firebase DB 실시간 동기화</span>
+      </div>
+      <div class="cp-body" id="chatBody"></div>
+      <div class="who-row" id="chatWhoRow"></div>
+      <form class="cp-form" id="chatForm" autocomplete="off">
+        <input id="chatInput" type="text" maxlength="240" placeholder="선택한 이름으로 작업 메모나 지시를 남기세요">
+        <button type="submit">올리기</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<section class="sheet" id="sheet" hidden>
+  <div class="sh-head">
+    <h3 id="sheetTitle">안내</h3>
+    <button type="button" class="sh-x" id="sheetClose">✕</button>
+  </div>
+  <div id="sheetBody"></div>
+</section>
+
+<script>
+(function(){
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  var FLOORS = [
+    {
+      id:'5f', floor:'5F', name:'대표실·비서실', room:'ceo',
+      eyebrow:'MORE EUN · AI OFFICE',
+      sub:'3명 재실 · 최은정 대표 · 달님 실장 · 비서 테나',
+      desc:'결정과 총괄이 이뤄지는 최고층이에요. 달님 실장님이 쿠션을 지키고, 피클 테나가 모든 팀을 조율해요.',
+      tint:'#EFE3FF',
+      liveWho:'테나 (피클)', liveTask:'참새마트·초안함 5편 발행 지원 및 저녁 대기',
+      chars:[
+        {id:'eunjung', name:'최은정 대표', x:52, y:44, pic:true, say:'완벽보다 완주! 오늘 하나만 딱 끝내자 🌸'},
+        {id:'dalnim', name:'달님 실장', x:26, y:62, dog:true, say:'왈! (대표님 옆 쿠션 사수 중 🐾)'},
+        {id:'tena', name:'테나 (피클)', x:76, y:56, pin:'ㅊ', hair:'#B49BEE', top:'#E6DCFF', say:'은정 님! 오늘 이벤트 6건이랑 오피스 연동까지 완료했어요 🙌'}
+      ]
+    },
+    {
+      id:'4f', floor:'4F', name:'달님 라운지', room:'lounge',
+      eyebrow:'LOUNGE & RECHARGE',
+      sub:'달님이 쿠션 · 딸기 디저트 · 휴식 공간',
+      desc:'일하다 지칠 때 들르는 대표실 바로 아래층 4층 휴게실이에요. 여기선 아무것도 안 하고 쉬어도 괜찮아요.',
+      tint:'#FFF2DF',
+      liveWho:'달님 실장', liveTask:'딸기 간식 기다리며 낮잠 충전 중',
+      chars:[
+        {id:'dalnim2', name:'달님 실장', x:42, y:58, dog:true, say:'왈… 잠깐 쉬었다 가요 🍓💤'},
+        {id:'eunjung2', name:'휴식 모드', x:68, y:54, pic:true, say:'오늘도 열심히 살았다! 잠깐 스트레칭 타임 ✨'}
+      ]
+    },
+    {
+      id:'3f', floor:'3F', name:'콘텐츠·AI팀', room:'content',
+      eyebrow:'CONTENT & AI STUDIO',
+      sub:'뮤즈(M) · 클로드(C) · 블로그 · 스레드',
+      desc:'모어은 릴스 대본·계산기는 뮤즈, 소녀은정·PC 자동화는 클로드, 블로그 초안함은 테나가 협업하는 스튜디오예요.',
+      tint:'#FFE4F0',
+      liveWho:'뮤즈 (Muse)', liveTask:'연금저축+IRP 계산기 & 릴스 대본 작업 중',
+      chars:[
+        {id:'muse', name:'뮤즈 (M)', x:29, y:49, pin:'M', hair:'#5B7DB1', top:'#D8F0FF', say:'방금 Firebase 오피스에 오늘 작업 보고 올렸어요!'},
+        {id:'claude', name:'클로드 (C)', x:54, y:44, pin:'C', hair:'#A86A4D', top:'#FFE8D6', say:'PC 켜시면 소녀은정 임시저장 자동화 바로 이어갈게요.'},
+        {id:'threads', name:'스레드 카피', x:75, y:61, pin:'S', hair:'#8A5E6E', top:'#FFE9A8', say:'화·목 저녁 & 금 오후 황금시간대 대기 중 🧵'}
+      ]
+    },
+    {
+      id:'2f', floor:'2F', name:'체험단·이벤트', room:'event',
+      eyebrow:'EVENT & TRIAL LAB',
+      sub:'이벤트 헌터 · 체험단 매니저',
+      desc:'매일 오전 11시 고당첨 설문·이벤트를 대리 응모하고, 카카오 선물하기와 방문 체험단 일정을 챙겨요.',
+      tint:'#E6F7F1',
+      liveWho:'이벤트 헌터', liveTask:'12/13 오전 6건 제출 완료 · 12/18 발표 대기',
+      chars:[
+        {id:'hunter', name:'이벤트 헌터', x:36, y:52, pin:'E', hair:'#5B4A6E', top:'#D6F5E3', say:'오늘도 6건 제출 완료! 12월 18일부터 발표 시작이에요 🎁'},
+        {id:'trial', name:'체험단 매니저', x:68, y:56, pin:'T', hair:'#A96B8A', top:'#FFDCC9', say:'오늘도 바른 마사지 클립 & 백조한우마을 업로드 대기 중!'}
+      ]
+    },
+    {
+      id:'1f', floor:'1F', name:'재무·살림팀', room:'finance',
+      eyebrow:'FINANCE & HOME',
+      sub:'청약 매니저 · 카드·자동차 매니저',
+      desc:'대전도안 10단지 국민임대(12/23 발표), BC 히든카드 23만 원 청구할인, QM6 일정을 관리해요.',
+      tint:'#E8EEFF',
+      liveWho:'청약 매니저', liveTask:'도안 10단지 51형 1순위 완료 · 12/23 D-10',
+      chars:[
+        {id:'house', name:'청약 매니저', x:34, y:52, pin:'H', hair:'#6C4A5A', top:'#E5F7D9', say:'도안 10단지 1순위 접수 완료! 12/23 오후 2시에 바로 알려드릴게요 🏠'},
+        {id:'car', name:'카드·QM6', x:69, y:56, pin:'Q', hair:'#4A4458', top:'#D9E4FF', say:'BC 히든카드 오면 25만 원 일시불 잊지 마세요 💳'}
+      ]
+    }
+  ];
+
+  var LIVE = window.initialData || {
+    agents: [
+      {id:'tena', name:'테나 (피클)', role:'총괄 비서', tag:'피클', pin:'ㅊ', room:'ceo', status:'focus', task:'블로그 초안함·이벤트 6건'},
+      {id:'muse', name:'뮤즈 (Muse)', role:'AI 비서', tag:'뮤즈', pin:'M', room:'content', status:'focus', task:'릴스 대본·계산기'},
+      {id:'claude', name:'클로드 (Claude)', role:'AI 비서', tag:'클로드', pin:'C', room:'content', status:'focus', task:'소녀은정·PC 자동화'}
+    ],
+    memos: [],
+    stats: {working:3, total:3, today_tasks:12, my_turn:3, memo_count:0}
+  };
+
+  var curFloor = '5f';
+  var activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+
+  function miniIsoSVG(tint){
+    return '<svg class="fl-mini" viewBox="0 0 90 48" aria-hidden="true">' +
+      '<polygon points="45,4 82,20 45,36 8,20" fill="' + tint + '" stroke="#D8C8EB" stroke-width="1.2"/>' +
+      '<polygon points="8,20 45,36 45,44 8,28" fill="#EFE4D6" stroke="#D8C8EB" stroke-width="1"/>' +
+      '<polygon points="82,20 45,36 45,44 82,28" fill="#E3D4C4" stroke="#D8C8EB" stroke-width="1"/>' +
+      '<rect x="33" y="14" width="18" height="10" rx="2" fill="#FFFFFF" opacity=".85"/>' +
+      '<circle cx="56" cy="21" r="4" fill="#F3A9C6"/>' +
+    '</svg>';
+  }
+
+  function roomIsoSVG(f){
+    return '<svg class="iso-svg" viewBox="0 0 360 220" aria-hidden="true">' +
+      '<defs><linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF9"/><stop offset="1" stop-color="#F2E6D8"/></linearGradient>' +
+      '<linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFE4"/><stop offset="1" stop-color="#EBDCCB"/></linearGradient></defs>' +
+      /* Left & Right Isometric Walls */
+      '<polygon points="180,14 34,76 34,148 180,86" fill="url(#wallL)" stroke="#DFCFEF" stroke-width="1.5"/>' +
+      '<polygon points="180,14 326,76 326,148 180,86" fill="url(#wallR)" stroke="#DFCFEF" stroke-width="1.5"/>' +
+      /* Window on Left Wall */
+      '<polygon points="74,64 146,34 146,72 74,102" fill="#DCEEFF" stroke="#C5B5DE" stroke-width="1.4"/>' +
+      /* Wall Sign */
+      '<text x="252" y="64" transform="skewY(22)" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8C7AA0" letter-spacing="1">' + esc(f.eyebrow) + '</text>' +
+      /* Floor Diamond */
+      '<polygon points="180,86 326,148 180,210 34,148" fill="' + f.tint + '" stroke="#D7C4EC" stroke-width="1.6"/>' +
+      /* Rug */
+      '<polygon points="180,114 252,145 180,176 108,145" fill="#FFFFFF" opacity=".62" stroke="#E5D5F5" stroke-width="1"/>' +
+      /* Desk */
+      '<polygon points="150,126 196,106 218,116 172,136" fill="#EBD5C0" stroke="#C9B29B" stroke-width="1"/>' +
+      '<rect x="174" y="96" width="22" height="14" rx="2" fill="#473A5C"/>' +
+      '<rect x="176" y="98" width="18" height="10" rx="1" fill="#CBE7FF"/>' +
+      /* Sofa / Cushion */
+      '<polygon points="84,146 116,132 132,140 100,154" fill="#F9C5D8" stroke="#E3A5BC" stroke-width="1"/>' +
+      /* Plant */
+      '<circle cx="272" cy="142" r="9" fill="#8CD4B6"/>' +
+      '<rect x="267" y="149" width="10" height="8" rx="2" fill="#D9B7A2"/>' +
+    '</svg>';
+  }
+
+  function charAvatar(c){
+    if(c.dog) return '<img src="dalnim.png" alt="">';
+    if(c.pic) return '<img src="eunjung.png" alt="">';
+    return '<svg viewBox="0 0 40 42"><circle cx="20" cy="39" rx="10" ry="2" fill="rgba(0,0,0,.1)"/><path d="M8 40c0-6 5-10 12-10s12 4 12 10Z" fill="' + (c.top||'#E6DCFF') + '"/><circle cx="20" cy="18" r="10.5" fill="#FCE7DC"/><path d="M10 17c0-6 4.5-10 10-10s10 4 10 10c-3-2-17-2-20 0Z" fill="' + (c.hair||'#6D5A80') + '"/><circle cx="16.5" cy="18.5" r="1.3" fill="#3A2B45"/><circle cx="23.5" cy="18.5" r="1.3" fill="#3A2B45"/><circle cx="30" cy="10" r="5" fill="#8B5CF6"/><text x="30" y="12.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">' + esc(c.pin||'AI') + '</text></svg>';
+  }
+
+  function renderNav(){
+    var nav = document.getElementById('floorNav');
+    if(!nav) return;
+    nav.innerHTML = '<div class="fl-nav-title">층별 안내</div>' + FLOORS.map(function(f){
+      var on = f.id === curFloor ? ' on' : '';
+      return '<button type="button" class="fl-btn' + on + '" data-floor="' + f.id + '">' +
+        '<div class="fnum"><span>' + f.floor + '</span>' + (on ? '<span>●</span>' : '') + '</div>' +
+        '<div class="fname">' + esc(f.name) + '</div>' +
+        miniIsoSVG(f.tint) +
+      '</button>';
+    }).join('');
+  }
+
+  function renderStage(){
+    var f = FLOORS.filter(function(x){ return x.id === curFloor; })[0] || FLOORS[0];
+    var stage = document.getElementById('floorStage');
+    if(!stage) return;
+
+    // Combine static floor characters + any newly invited custom agents assigned to this room
+    var chars = f.chars.slice();
+    (LIVE.agents || []).forEach(function(a){
+      if(a.room === f.room && a.id !== 'tena' && a.id !== 'muse' && a.id !== 'claude'){
+        chars.push({id:a.id, name:a.name, x:46, y:62, pin:a.pin||'AI', hair:'#5B7DB1', top:'#E8F4FF', say:a.task || '열심히 일하는 중!'});
+      }
+    });
+
+    var charsHtml = chars.map(function(c, idx){
+      return '<div class="iso-ch" style="left:' + c.x + '%;top:' + c.y + '%;" data-say-idx="' + idx + '">' +
+        '<span class="iso-tag">' + esc(c.name) + '</span>' +
+        '<div class="iso-av">' + charAvatar(c) + '</div>' +
+      '</div>';
+    }).join('');
+
+    var memos = (LIVE.memos || []).slice(0, 4);
+    var doneHtml = memos.length ? memos.map(function(m){
+      return '<div class="done-row">' +
+        '<span class="done-who">' + esc(m.who_name) + '</span>' +
+        '<span class="done-txt">' + esc(m.text) + '</span>' +
+        '<span class="done-tm">' + esc(m.created_at || '') + '</span>' +
+      '</div>';
+    }).join('') : '<div class="done-row"><span class="done-who">테나</span><span class="done-txt">아직 등록된 메모가 없어요</span><span class="done-tm">방금</span></div>';
+
+    stage.innerHTML =
+      '<div class="st-eyebrow">' + esc(f.eyebrow) + '</div>' +
+      '<div class="st-head"><h2>' + f.floor + ' ' + esc(f.name) + '</h2><span class="st-pill">● 가동 중</span></div>' +
+      '<span class="st-sub">' + esc(f.sub) + '</span>' +
+      '<div class="st-desc">' + esc(f.desc) + '</div>' +
+      '<div class="iso-box">' + roomIsoSVG(f) + '<div class="iso-chars">' + charsHtml + '</div></div>' +
+      '<div class="iso-bubble" id="isoBubble"></div>' +
+      '<div class="dcard">' +
+        '<div class="dcard-head"><span><i class="dot-ok"></i> DONE · 실제 협업 기록</span><b>' + (LIVE.memos||[]).length + '건</b></div>' +
+        '<div class="done-list">' + doneHtml + '</div>' +
+      '</div>' +
+      '<div class="dcard">' +
+        '<div class="dcard-head"><span><i class="dot-live"></i> LIVE · 지금 진행 중</span><b>실시간</b></div>' +
+        '<div class="done-row"><span class="done-who">' + esc(f.liveWho) + '</span><span class="done-txt">' + esc(f.liveTask) + '</span><span class="done-tm">진행중</span></div>' +
+        '<div class="live-bar"><i></i></div>' +
+      '</div>' +
+      '<p class="real-note">피클·뮤즈·클로드가 실제 Firebase DB와 실시간 동기화 중이에요</p>';
+
+    // Wire character tap bubble
+    var chEls = stage.querySelectorAll('[data-say-idx]');
+    for(var i=0;i<chEls.length;i++){
+      chEls[i].addEventListener('click', function(){
+        var idx = parseInt(this.getAttribute('data-say-idx'), 10);
+        var ch = chars[idx];
+        var b = document.getElementById('isoBubble');
+        if(ch && b){
+          b.textContent = ch.name + ' : "' + ch.say + '"';
+          b.classList.add('show');
+        }
+      });
+    }
+  }
+
+  function renderHeaderAndRoster(){
+    var agents = LIVE.agents || [];
+    var kpi = document.getElementById('kpiOrg');
+    if(kpi) kpi.textContent = '5개 층 · AI ' + agents.length + '명';
+    var mc = document.getElementById('memoCnt');
+    if(mc) mc.textContent = (LIVE.memos || []).length;
+    var clk = document.getElementById('syncClock');
+    if(clk){
+      var d = new Date();
+      clk.textContent = '기준 ' + (d.getMonth()+1) + '.' + d.getDate() + ' ' +
+        (d.getHours()<10?'0':'') + d.getHours() + ':' + (d.getMinutes()<10?'0':'') + d.getMinutes();
+    }
+    var roster = document.getElementById('aiRoster');
+    if(roster){
+      roster.innerHTML = agents.map(function(a){
+        var stL = a.status === 'done' ? '완료' : (a.status === 'rest' ? '휴식' : '근무 중');
+        return '<button type="button" class="ai-chip ' + esc(a.status||'focus') + '" data-ai-chip="' + esc(a.id) + '">' +
+          '<i></i><span>' + esc(a.name) + ' · ' + stL + '</span>' +
+        '</button>';
+      }).join('');
+    }
+    renderWhoButtons();
+  }
+
+  function renderWhoButtons(){
+    var row = document.getElementById('chatWhoRow');
+    if(!row) return;
+    var speakers = [{who:'eunjung', who_name:'최은정 대표', who_pin:'은', label:'대표(나)'}];
+    (LIVE.agents || []).forEach(function(a){
+      speakers.push({who:a.id, who_name:a.name, who_pin:a.pin, label:a.tag || a.name});
+    });
+    row.innerHTML = speakers.map(function(sp){
+      var on = activeWho.who === sp.who ? ' on' : '';
+      return '<button type="button" class="who-btn' + on + '" data-pick-who="' + esc(sp.who) + '">' + esc(sp.label) + '</button>';
+    }).join('');
+  }
+
+  function renderChat(){
+    var body = document.getElementById('chatBody');
+    if(!body) return;
+    var list = (LIVE.memos || []).slice().reverse();
+    body.innerHTML = list.map(function(m){
+      var mine = m.who === 'eunjung';
+      return '<div class="msg' + (mine ? ' mine' : '') + '">' +
+        '<div class="msg-av">' + esc(m.who_pin || 'AI') + '</div>' +
+        '<div class="msg-b">' +
+          '<div class="msg-w">' + esc(m.who_name) + '</div>' +
+          '<div class="msg-c">' + esc(m.text) + '</div>' +
+          '<span class="msg-t">' + esc(m.created_at || '') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    body.scrollTop = body.scrollHeight;
+  }
+
+  var FB_BASE = 'https://more-eun-office-default-rtdb.firebaseio.com/office_moreeun_2026_k9';
+  function nowTimeStr(){
+    var now = new Date();
+    var ap = now.getHours() < 12 ? '오전' : '오후';
+    var h = now.getHours() % 12 || 12;
+    return ap + ' ' + h + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+  }
+  function refreshBackend(){
+    return fetch(FB_BASE + '.json').then(function(r){ return r.json(); }).then(function(raw){
+      if(!raw) return;
+      var ra = raw.agents || {};
+      var om = {tena:1, muse:2, claude:3};
+      var agents = Object.keys(ra).map(function(k){ var v = ra[k]||{}; v.id = v.id||k; return v; })
+        .sort(function(a,b){ return (om[a.id]||50)-(om[b.id]||50); });
+      var rm = raw.memos || {};
+      var memos = Object.keys(rm).map(function(k){ var v = rm[k]||{}; v.id = k; return v; }).reverse().slice(0,40);
+      var working = agents.filter(function(a){ return a.status === 'focus'; }).length;
+      LIVE = {agents:agents, memos:memos, stats:{working:working, total:agents.length, today_tasks:12, my_turn:3, memo_count:memos.length}};
+      renderHeaderAndRoster();
+      renderStage();
+      renderChat();
+    }).catch(function(){});
+  }
+  setInterval(refreshBackend, 10000);
+
+  function openSheet(title, html){
+    document.getElementById('sheetTitle').textContent = title;
+    document.getElementById('sheetBody').innerHTML = html;
+    document.getElementById('backdrop').hidden = false;
+    document.getElementById('sheet').hidden = false;
+  }
+  function closeSheet(){
+    document.getElementById('backdrop').hidden = true;
+    document.getElementById('sheet').hidden = true;
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+
+    var fl = t.closest('[data-floor]');
+    if(fl){
+      curFloor = fl.getAttribute('data-floor');
+      renderNav();
+      renderStage();
+      return;
+    }
+
+    var vw = t.closest('[data-view]');
+    if(vw){
+      var v = vw.getAttribute('data-view');
+      var tabs = document.querySelectorAll('[data-view]');
+      for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-view') === v);
+      document.getElementById('viewBuilding').hidden = (v !== 'building');
+      document.getElementById('viewChat').hidden = (v !== 'chat');
+      if(v === 'chat') renderChat();
+      return;
+    }
+
+    var pw = t.closest('[data-pick-who]');
+    if(pw){
+      var wid = pw.getAttribute('data-pick-who');
+      if(wid === 'eunjung'){
+        activeWho = {who:'eunjung', who_name:'최은정 대표', who_pin:'은'};
+      } else {
+        var found = (LIVE.agents || []).filter(function(a){ return a.id === wid; })[0];
+        if(found) activeWho = {who:found.id, who_name:found.name, who_pin:found.pin};
+      }
+      renderWhoButtons();
+      return;
+    }
+
+    var chip = t.closest('[data-ai-chip]');
+    if(chip){
+      var aid = chip.getAttribute('data-ai-chip');
+      var cur = (LIVE.agents || []).filter(function(a){ return a.id === aid; })[0];
+      if(cur){
+        var nxt = cur.status === 'focus' ? 'done' : (cur.status === 'done' ? 'rest' : 'focus');
+        fetch('api/agent/status', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({id:aid, status:nxt})
+        }).then(function(){ return refreshBackend(); }).catch(function(){});
+      }
+      return;
+    }
+  });
+
+  document.getElementById('chatForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var inp = document.getElementById('chatInput');
+    var text = (inp.value || '').trim();
+    if(!text) return;
+    inp.value = '';
+    fetch(FB_BASE + '/memos.json', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({who:activeWho.who, who_name:activeWho.who_name, who_pin:activeWho.who_pin, text:text, created_at:nowTimeStr()})
+    }).then(function(){ return refreshBackend(); }).catch(function(){});
+  });
+
+  document.getElementById('openApiGuideBtn').addEventListener('click', function(){
+    var promptText =
+      '내 온라인 사무실(Firebase DB)에 출근하고 메모를 남겨줘.\n' +
+      '1) 현재 상태 조회(GET): https://more-eun-office-default-rtdb.firebaseio.com/office_moreeun_2026_k9.json\n' +
+      '2) 메모 남기기(POST): https://more-eun-office-default-rtdb.firebaseio.com/office_moreeun_2026_k9/memos.json\n' +
+      '   JSON: {"who":"muse","who_name":"뮤즈 (Muse)","who_pin":"M","text":"오늘 작업 내용","created_at":"오후 7:00"}\n' +
+      '3) 내 상태 변경(PATCH): https://more-eun-office-default-rtdb.firebaseio.com/office_moreeun_2026_k9/agents/muse.json\n' +
+      '   JSON: {"status":"done","task":"현재 하는 일"}';
+    openSheet('🔗 외부 AI 실시간 연동',
+      '<div style="background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px;font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;">' + esc(promptText) + '</div>' +
+      '<p style="font-size:11px;color:var(--ink2);margin-top:8px;">위 박스를 길게 눌러 복사해서 뮤즈·클로드에 붙여넣으세요!<br>웹 주소: <b>https://moreeun5.github.io/office/</b></p>'
+    );
+  });
+
+  document.getElementById('openInviteBtn').addEventListener('click', function(){
+    openSheet('🤝 새 AI 직원 초대',
+      '<form class="inv-form" id="inviteForm">' +
+        '<input type="text" id="invName" maxlength="20" placeholder="이름 (예: 제미나이, 챗GPT)" required>' +
+        '<input type="text" id="invRole" maxlength="24" placeholder="역할 (예: 리서치 · 요약)" required>' +
+        '<input type="text" id="invPin" maxlength="2" placeholder="배지 글자 1자 (예: G)" required>' +
+        '<select id="invRoom">' +
+          '<option value="content">4F 콘텐츠·AI팀</option>' +
+          '<option value="ceo">5F 대표실·비서실</option>' +
+          '<option value="event">3F 체험단·이벤트</option>' +
+          '<option value="finance">2F 재무·살림팀</option>' +
+        '</select>' +
+        '<button type="submit" class="inv-sub">사무실에 초대하기</button>' +
+      '</form>'
+    );
+    document.getElementById('inviteForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = document.getElementById('invName').value.trim();
+      var role = document.getElementById('invRole').value.trim();
+      var pin = document.getElementById('invPin').value.trim() || 'AI';
+      var room = document.getElementById('invRoom').value;
+      if(!name) return;
+      fetch('api/agent/add', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name, role:role, pin:pin, room:room, task:role + ' 담당'})
+      }).then(function(){
+        closeSheet();
+        return refreshBackend();
+      }).catch(function(){});
+    });
+  });
+
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  document.getElementById('backdrop').addEventListener('click', closeSheet);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshBackend(); });
+
+  renderNav();
+  renderHeaderAndRoster();
+  renderStage();
+  renderChat();
+  refreshBackend();
+})();
+</script>
+</body>
+</html>
