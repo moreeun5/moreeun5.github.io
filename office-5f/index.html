@@ -129,7 +129,7 @@ h1,h2,h3,p{margin:0}
 }
 .fl-btn .fnum{font-size:11px;font-weight:900;color:var(--pinkDeep);display:flex;align-items:center;justify-content:space-between}
 .fl-btn .fname{font-size:10.5px;font-weight:800;color:var(--deep);margin-top:1px;line-height:1.25}
-.fl-mini{width:100%;height:42px;margin-top:4px;display:block}
+.fl-mini{width:100%;height:54px;margin-top:4px;display:block;object-fit:cover;border-radius:9px;background:#FAF4E8}
 
 /* Right Main Stage */
 .stage{
@@ -161,7 +161,7 @@ h1,h2,h3,p{margin:0}
 @media (prefers-color-scheme: dark){
   .iso-box{background:linear-gradient(180deg,#251E30 0%,#1E1728 100%)}
 }
-.iso-svg{width:100%;height:auto;display:block}
+.iso-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px}
 .iso-chars{position:absolute;inset:0;pointer-events:none}
 .iso-ch{
   position:absolute;transform:translate(-50%,-50%);
@@ -193,16 +193,18 @@ h1,h2,h3,p{margin:0}
 .dot-live{width:7px;height:7px;border-radius:50%;background:#FF6B8A;display:inline-block}
 .done-list{display:grid;gap:7px}
 .done-row{
-  display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:8px;
-  padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.07);
+  display:grid;gap:5px;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.09);
 }
+.done-row:first-child{padding-top:2px}
 .done-row:last-child{padding-bottom:0;border-bottom:none}
+.done-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .done-who{
-  background:var(--darkCard2);color:#F7D7EA;border-radius:8px;padding:3px 7px;
-  font-size:10px;font-weight:800;white-space:nowrap;
+  background:var(--darkCard2);color:#F7D7EA;border-radius:8px;padding:3px 8px;
+  font-size:11px;font-weight:800;white-space:nowrap;
 }
-.done-txt{font-size:11.5px;color:var(--darkInk);line-height:1.4;word-break:keep-all}
-.done-tm{font-size:10px;color:var(--darkSub);white-space:nowrap;padding-top:2px}
+.done-txt{font-size:12.5px;color:var(--darkInk);line-height:1.5;word-break:keep-all}
+.done-tm{font-size:10.5px;color:var(--darkSub);white-space:nowrap}
 .live-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
 .live-bar i{display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,#FF84B7,#B297F8)}
 .real-note{margin-top:7px;text-align:center;font-size:10px;color:var(--ink3);font-weight:600}
@@ -311,6 +313,7 @@ h1,h2,h3,p{margin:0}
 
       <main class="stage" id="floorStage"></main>
     </div>
+    <div id="floorCards"></div>
     <div class="roster" id="aiRoster"></div>
   </section>
 
@@ -348,7 +351,7 @@ h1,h2,h3,p{margin:0}
 
   var FLOORS = [
     {
-      id:'5f', floor:'5F', name:'대표실·비서실', room:'ceo',
+      id:'5f', floor:'5F', name:'대표실·비서실', room:'ceo', img:'room_5f.png',
       eyebrow:'MORE EUN · AI OFFICE',
       sub:'3명 재실 · 최은정 대표 · 달님 실장 · 비서 테나',
       desc:'결정과 총괄이 이뤄지는 최고층이에요. 달님 실장님이 쿠션을 지키고, 피클 테나가 모든 팀을 조율해요.',
@@ -361,7 +364,7 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'4f', floor:'4F', name:'달님 라운지', room:'lounge',
+      id:'4f', floor:'4F', name:'달님 라운지', room:'lounge', img:'room_4f.png',
       eyebrow:'LOUNGE & RECHARGE',
       sub:'달님이 쿠션 · 딸기 디저트 · 휴식 공간',
       desc:'일하다 지칠 때 들르는 대표실 바로 아래층 4층 휴게실이에요. 여기선 아무것도 안 하고 쉬어도 괜찮아요.',
@@ -373,7 +376,7 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'3f', floor:'3F', name:'콘텐츠·AI팀', room:'content',
+      id:'3f', floor:'3F', name:'콘텐츠·AI팀', room:'content', img:'room_3f.png',
       eyebrow:'CONTENT & AI STUDIO',
       sub:'뮤즈(M) · 클로드(C) · 블로그 · 스레드',
       desc:'모어은 릴스 대본·계산기는 뮤즈, 소녀은정·PC 자동화는 클로드, 블로그 초안함은 테나가 협업하는 스튜디오예요.',
@@ -386,7 +389,7 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'2f', floor:'2F', name:'체험단·이벤트', room:'event',
+      id:'2f', floor:'2F', name:'체험단·이벤트', room:'event', img:'room_2f.png',
       eyebrow:'EVENT & TRIAL LAB',
       sub:'이벤트 헌터 · 체험단 매니저',
       desc:'매일 오전 11시 고당첨 설문·이벤트를 대리 응모하고, 카카오 선물하기와 방문 체험단 일정을 챙겨요.',
@@ -398,7 +401,7 @@ h1,h2,h3,p{margin:0}
       ]
     },
     {
-      id:'1f', floor:'1F', name:'재무·살림팀', room:'finance',
+      id:'1f', floor:'1F', name:'재무·살림팀', room:'finance', img:'room_1f.png',
       eyebrow:'FINANCE & HOME',
       sub:'청약 매니저 · 카드·자동차 매니저',
       desc:'대전도안 10단지 국민임대(12/23 발표), BC 히든카드 23만 원 청구할인, QM6 일정을 관리해요.',
@@ -567,7 +570,7 @@ h1,h2,h3,p{margin:0}
       return '<button type="button" class="fl-btn' + on + '" data-floor="' + f.id + '">' +
         '<div class="fnum"><span>' + f.floor + '</span>' + (on ? '<span>●</span>' : '') + '</div>' +
         '<div class="fname">' + esc(f.name) + '</div>' +
-        miniIsoSVG(f.tint) +
+        '<img class="fl-mini" src="' + f.img + '" alt="">' +
       '</button>';
     }).join('');
   }
@@ -595,29 +598,33 @@ h1,h2,h3,p{margin:0}
     var memos = (LIVE.memos || []).slice(0, 4);
     var doneHtml = memos.length ? memos.map(function(m){
       return '<div class="done-row">' +
-        '<span class="done-who">' + esc(m.who_name) + '</span>' +
-        '<span class="done-txt">' + esc(m.text) + '</span>' +
-        '<span class="done-tm">' + esc(m.created_at || '') + '</span>' +
+        '<div class="done-top"><span class="done-who">' + esc(m.who_name) + '</span><span class="done-tm">' + esc(m.created_at || '') + '</span></div>' +
+        '<div class="done-txt">' + esc(m.text) + '</div>' +
       '</div>';
-    }).join('') : '<div class="done-row"><span class="done-who">테나</span><span class="done-txt">아직 등록된 메모가 없어요</span><span class="done-tm">방금</span></div>';
+    }).join('') : '<div class="done-row"><div class="done-top"><span class="done-who">테나</span><span class="done-tm">방금</span></div><div class="done-txt">아직 등록된 메모가 없어요</div></div>';
 
     stage.innerHTML =
       '<div class="st-eyebrow">' + esc(f.eyebrow) + '</div>' +
       '<div class="st-head"><h2>' + f.floor + ' ' + esc(f.name) + '</h2><span class="st-pill">● 가동 중</span></div>' +
       '<span class="st-sub">' + esc(f.sub) + '</span>' +
       '<div class="st-desc">' + esc(f.desc) + '</div>' +
-      '<div class="iso-box">' + roomIsoSVG(f) + '<div class="iso-chars">' + charsHtml + '</div></div>' +
-      '<div class="iso-bubble" id="isoBubble"></div>' +
-      '<div class="dcard">' +
-        '<div class="dcard-head"><span><i class="dot-ok"></i> DONE · 실제 협업 기록</span><b>' + (LIVE.memos||[]).length + '건</b></div>' +
-        '<div class="done-list">' + doneHtml + '</div>' +
-      '</div>' +
-      '<div class="dcard">' +
-        '<div class="dcard-head"><span><i class="dot-live"></i> LIVE · 지금 진행 중</span><b>실시간</b></div>' +
-        '<div class="done-row"><span class="done-who">' + esc(f.liveWho) + '</span><span class="done-txt">' + esc(f.liveTask) + '</span><span class="done-tm">진행중</span></div>' +
-        '<div class="live-bar"><i></i></div>' +
-      '</div>' +
-      '<p class="real-note">피클·뮤즈·클로드가 실제 Firebase DB와 실시간 동기화 중이에요</p>';
+      '<div class="iso-box"><img class="iso-img" src="' + f.img + '" alt="' + esc(f.name) + '"><div class="iso-chars">' + charsHtml + '</div></div>' +
+      '<div class="iso-bubble" id="isoBubble"></div>';
+
+    var fc = document.getElementById('floorCards');
+    if(fc){
+      fc.innerHTML =
+        '<div class="dcard">' +
+          '<div class="dcard-head"><span><i class="dot-ok"></i> DONE · 실제 협업 기록</span><b>' + (LIVE.memos||[]).length + '건</b></div>' +
+          '<div class="done-list">' + doneHtml + '</div>' +
+        '</div>' +
+        '<div class="dcard">' +
+          '<div class="dcard-head"><span><i class="dot-live"></i> LIVE · 지금 진행 중 (' + f.floor + ')</span><b>실시간</b></div>' +
+          '<div class="done-row"><div class="done-top"><span class="done-who">' + esc(f.liveWho) + '</span><span class="done-tm">진행 중</span></div><div class="done-txt">' + esc(f.liveTask) + '</div></div>' +
+          '<div class="live-bar"><i></i></div>' +
+        '</div>' +
+        '<p class="real-note">피클·뮤즈·클로드가 실제 Firebase DB와 실시간 동기화 중이에요</p>';
+    }
 
     // Wire character tap bubble
     var chEls = stage.querySelectorAll('[data-say-idx]');
