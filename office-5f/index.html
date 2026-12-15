@@ -295,7 +295,7 @@ h1,h2,h3,p{margin:0}
     </div>
     <div class="tb-right">
       <span class="tb-live"><i></i>7층 풀가동</span>
-      <span class="tb-time" id="syncClock">기준 12.13</span>
+      <span class="tb-time" id="syncClock">기준 12.15</span>
     </div>
   </header>
 
@@ -360,6 +360,18 @@ h1,h2,h3,p{margin:0}
   function esc(s){
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+
+  // 상단 '기준 M.D' 라벨 — 페이지를 열 때마다 오늘 날짜로 자동 표시
+  function syncTodayLabel(){
+    var clk = document.getElementById('syncClock');
+    if(!clk) return;
+    var d = new Date();
+    clk.textContent = '기준 ' + (d.getMonth()+1) + '.' + d.getDate();
+    clk.title = '오늘 기준 ' + d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+  }
+  syncTodayLabel();
+  setInterval(syncTodayLabel, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) syncTodayLabel(); });
 
   var FLOORS = [
     {
@@ -702,12 +714,7 @@ h1,h2,h3,p{margin:0}
     if(kpi) kpi.textContent = '7개 층 · AI ' + agents.length + '명';
     var mc = document.getElementById('memoCnt');
     if(mc) mc.textContent = (LIVE.memos || []).length;
-    var clk = document.getElementById('syncClock');
-    if(clk){
-      var d = new Date();
-      clk.textContent = '기준 ' + (d.getMonth()+1) + '.' + d.getDate() + ' ' +
-        (d.getHours()<10?'0':'') + d.getHours() + ':' + (d.getMinutes()<10?'0':'') + d.getMinutes();
-    }
+    syncTodayLabel();
     var roster = document.getElementById('aiRoster');
     if(roster){
       roster.innerHTML = agents.map(function(a){
