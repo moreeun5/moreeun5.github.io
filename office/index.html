@@ -931,12 +931,12 @@ body.lock{overflow:hidden}
       <div class="stack">
         <div class="sec-title">
           <h2>오늘의 하이라이트</h2>
-          <span>12월 13일 일요일</span>
+          <span id="todayDateLabel">12월 15일 화요일</span>
         </div>
         <div class="hl">
           <span class="ico">🏠</span>
           <span class="txt"><b>청약 · 주거 일정 관리</b><span>1순위 접수 완료 · 12/23 발표 예정</span></span>
-          <span class="dday" id="ddayHouse">D-10</span>
+          <span class="dday" id="ddayHouse">D-8</span>
         </div>
         <div class="hl">
           <span class="ico">✍️</span>
@@ -945,7 +945,7 @@ body.lock{overflow:hidden}
         </div>
         <div class="hl">
           <span class="ico">🎁</span>
-          <span class="txt"><b>12/13 오전 이벤트 6건</b><span>대리 제출 완료 · 12/18부터 순차 발표</span></span>
+          <span class="txt"><b>이벤트 6건 대리 제출 완료</b><span>발표는 12/18부터 순차 예정</span></span>
           <span class="dday calm">완료</span>
         </div>
 
@@ -966,7 +966,7 @@ body.lock{overflow:hidden}
           </button>
           <button class="dcard" data-room="event">
             <span class="de">🎁</span>
-            <span class="dm"><b>체험단·이벤트팀</b><span class="note">12/13 이벤트 6건 완료 · 후기 3건 대기</span></span>
+            <span class="dm"><b>체험단·이벤트팀</b><span class="note">이벤트 6건 제출 완료 · 후기 3건 대기</span></span>
             <span class="ar">›</span>
           </button>
           <button class="dcard" data-room="finance">
@@ -1765,6 +1765,17 @@ body.lock{overflow:hidden}
     else { el.textContent = '발표 완료'; el.classList.add('calm'); }
   }
 
+  /* ---------------- today date label ---------------- */
+  var DAY_KR = ['일','월','화','수','목','금','토'];
+  function paintToday(){
+    var now = new Date();
+    var txt = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_KR[now.getDay()] + '요일';
+    var el = document.getElementById('todayDateLabel');
+    if(el && el.textContent !== txt) el.textContent = txt;
+    if(el) el.title = now.getFullYear() + '년 ' + txt;
+    paintDday();
+  }
+
   /* ---------------- backend live state ---------------- */
   var LIVE = window.initialData || {
     agents: [
@@ -1923,13 +1934,14 @@ body.lock{overflow:hidden}
   }
 
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden) refreshBackend();
+    if(!document.hidden){ paintToday(); refreshBackend(); }
   });
 
   /* ---------------- init ---------------- */
   buildStaff();
   syncStaff();
-  paintDday();
+  paintToday();
+  setInterval(paintToday, 60000);
   renderAIDash();
   document.getElementById('quoteStrip').textContent = quote();
   renderChat();
