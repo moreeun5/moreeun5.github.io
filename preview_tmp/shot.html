@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>preview shot frame</title>
+<style>
+  html,body{margin:0;padding:0;background:#ffffff;}
+  #phone{width:430px;height:900px;overflow:hidden;position:relative;background:#fff;}
+  #fr{width:430px;height:900px;border:0;display:block;background:#fff;}
+</style>
+</head>
+<body>
+<div id="phone"><iframe id="fr" title="preview"></iframe></div>
+<script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var page = sp.get('p') || 'ledger.html';
+  var fr = document.getElementById('fr');
+  var out = [];
+  ['y','benefit','tab','q','modal'].forEach(function(k){ if (sp.get(k) !== null) out.push(k + '=' + encodeURIComponent(sp.get(k))); });
+  fr.src = page + (out.length ? ('?' + out.join('&')) : '');
+})();
+</script>
+</body>
+</html>
