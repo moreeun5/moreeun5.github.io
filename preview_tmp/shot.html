@@ -18,6 +18,7 @@
   var fr = document.getElementById('fr');
   var out = [];
   ['y','benefit','tab','q','modal'].forEach(function(k){ if (sp.get(k) !== null) out.push(k + '=' + encodeURIComponent(sp.get(k))); });
+  if (sp.get('cb')) out.push('cb=' + encodeURIComponent(sp.get('cb')));
   var z = sp.get('zoom');
   fr.addEventListener('load', function(){ try{ if (z) fr.contentDocument.documentElement.style.zoom = z; }catch(e){} });
   fr.src = page + (out.length ? ('?' + out.join('&')) : '');
