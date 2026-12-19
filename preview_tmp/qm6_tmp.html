@@ -287,8 +287,10 @@ body{overflow-x:hidden!important;}
   try{
     var sp = new URLSearchParams(location.search);
     var z = parseFloat(sp.get('zoom')||'1') || 1;
-    document.documentElement.style.width = (430/z) + 'px';
-    if (z !== 1) document.documentElement.style.zoom = z;
+    if (z !== 1){
+      document.body.style.width = (430/z) + 'px';
+      document.body.style.zoom = z;
+    }
     var y = parseInt(sp.get('y')||'0',10);
     if (y) setTimeout(function(){ window.scrollTo(0,y); }, 80);
   }catch(e){}
