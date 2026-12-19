@@ -76,8 +76,8 @@
 <style>
 html::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 html{scrollbar-width:none!important;-ms-overflow-style:none!important}
-html,body{width:430px!important;overflow:hidden!important;}
-.wrap{max-width:430px!important;}
+html{width:430px!important;overflow-x:hidden!important;}
+body{overflow-x:hidden!important;}
 </style>
 </head>
 <body>
@@ -287,7 +287,8 @@ html,body{width:430px!important;overflow:hidden!important;}
   try{
     var sp = new URLSearchParams(location.search);
     var z = parseFloat(sp.get('zoom')||'1') || 1;
-    if (z && z !== 1) document.documentElement.style.zoom = z;
+    document.documentElement.style.width = (430/z) + 'px';
+    if (z !== 1) document.documentElement.style.zoom = z;
     var y = parseInt(sp.get('y')||'0',10);
     if (y) setTimeout(function(){ window.scrollTo(0,y); }, 80);
   }catch(e){}
